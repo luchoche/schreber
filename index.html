@@ -205,6 +205,101 @@
             margin-top: -1px;
         }
 
+        /* Category badge styles inside event bubble */
+        .cat-chip {
+            margin-top: 2px;
+            font-size: 0.58rem;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        /* --- CÓDIGO CLÍNICO DE COLORES PARA LA LÍNEA DE TIEMPO (CLASE TEÓRICA) --- */
+        .badge-cat-persecucion {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
+        .badge-cat-hipocondria {
+            background: rgba(249, 115, 22, 0.22);
+            color: #fdba74;
+            border: 1px solid rgba(249, 115, 22, 0.45);
+        }
+        .badge-cat-retiro {
+            background: rgba(6, 182, 212, 0.22);
+            color: #a5f3fc;
+            border: 1px solid rgba(6, 182, 212, 0.45);
+        }
+        .badge-cat-humillacion {
+            background: rgba(234, 179, 8, 0.22);
+            color: #fef08a;
+            border: 1px solid rgba(234, 179, 8, 0.45);
+        }
+        .badge-cat-restitucion {
+            background: rgba(168, 85, 247, 0.22);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+        }
+        .badge-cat-previa {
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        /* Chips de síntomas legibles para la explicación docente */
+        .teaching-symptom-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease;
+        }
+        .teaching-symptom-chip:hover {
+            transform: scale(1.04);
+        }
+
+        /* Panel pedagógico explicativo sincronizado sobre la línea */
+        #timeline-teaching-panel {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(13, 20, 36, 0.98) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .border-persecucion-glow {
+            border-color: rgba(239, 68, 68, 0.6) !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2) !important;
+        }
+        .border-hipocondria-glow {
+            border-color: rgba(249, 115, 22, 0.6) !important;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.2) !important;
+        }
+        .border-retiro-glow {
+            border-color: rgba(6, 182, 212, 0.6) !important;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2) !important;
+        }
+        .border-humillacion-glow {
+            border-color: rgba(234, 179, 8, 0.6) !important;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.2) !important;
+        }
+        .border-restitucion-glow {
+            border-color: rgba(168, 85, 247, 0.6) !important;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2) !important;
+        }
+
         /* State: Distant / Hidden / Dimmed */
         .event-anchor.dimmed {
             opacity: 0.16;
@@ -583,9 +678,33 @@
                 </button>
             </div>
 
+            <!-- Leyenda Pedagógica de Códigos Clínicos para la Clase -->
+            <div class="mb-2 p-2 rounded-lg bg-slate-900/80 border border-slate-700/60 text-xs flex items-center justify-between flex-wrap gap-2">
+                <span class="font-bold text-slate-300 uppercase tracking-wider text-[11px] flex items-center gap-1">
+                    <span>🎨 Códigos Clínicos para la Explicación Teórica:</span>
+                </span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-cat-persecucion flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> 🎯 Persecución & Flechsig (Abuso / Almicidio)
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-cat-hipocondria flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> 🩻 Hipocondría Somática
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-cat-retiro flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 inline-block"></span> 🌌 Retiro de Libido (Fin del Mundo)
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-cat-humillacion flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></span> ⚠️ Humillación Alucinatoria
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold badge-cat-restitucion flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span> ✨ Restitución Redentora
+                    </span>
+                </div>
+            </div>
+
             <!-- Barra de Contraste Clínico: Brote vs Restitución -->
             <div id="clinical-contrast-bar" class="contrast-previa">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                     <span id="contrast-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-sky-500/20 text-sky-400 border border-sky-500/40">
                         Fase Previa & Latente
                     </span>
@@ -593,7 +712,7 @@
                         Desarrollo e Intervalo Libre de Síntomas
                     </span>
                 </div>
-                <div id="contrast-example-text" class="text-xs text-slate-300 italic max-w-2xl text-right">
+                <div id="contrast-example-text" class="text-xs text-slate-300 italic max-w-xl text-right hidden sm:block ml-auto">
                     Sin fenómenos alucinatorios ni persecutorios activos.
                 </div>
             </div>
@@ -617,11 +736,61 @@
                         id="timeline-horizontal-slider" 
                         class="slider-native-input" 
                         min="0" 
-                        max="13" 
+                        max="32" 
                         step="0.01" 
                         value="0"
                         aria-label="Botón de desplazamiento horizontal"
                     >
+                </div>
+            </div>
+
+            <!-- Panel Pedagógico Sincronizado para Explicación en Clase (Síntomas & Teoría) -->
+            <div id="timeline-teaching-panel">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="panel-category-badge" class="text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider badge-cat-previa">
+                            🔹 FASE PREVIA
+                        </span>
+                        <h3 id="panel-event-title" class="text-sm sm:text-base font-bold text-white">
+                            Nacimiento y trayectoria de D. P. Schreber
+                        </h3>
+                        <span id="panel-event-year" class="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
+                            1842
+                        </span>
+                    </div>
+                    <div id="panel-flechsig-bridge" class="hidden text-xs font-bold px-2.5 py-1 rounded bg-rose-950/80 text-rose-300 border border-rose-500/50 flex items-center gap-1.5 shadow-sm">
+                        <span>🔗 Eje Flechsig: Imputación Persecutoria Directa</span>
+                    </div>
+                </div>
+
+                <!-- Fila de Síntomas Grandes y Legibles para los Alumnos -->
+                <div class="mb-3 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                        <span>📋</span> <span>Síntomas Manifestados en este Hito (Lectura de Clase):</span>
+                    </div>
+                    <div id="panel-symptoms-chips" class="flex flex-wrap gap-1.5">
+                        <!-- Chips inserted dynamically -->
+                    </div>
+                </div>
+
+                <!-- Articulación Teórica y Mecanismo Clínico -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-700/50">
+                        <span class="font-bold text-amber-300 uppercase tracking-wide block mb-1">
+                            🧠 Articulación Psicoanalítica (Mecanismo del Brote vs Restitución):
+                        </span>
+                        <p id="panel-theory-text" class="text-slate-200 leading-relaxed">
+                            Explicación teórica sincronizada...
+                        </p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-700/50">
+                        <span class="font-bold text-purple-300 uppercase tracking-wide block mb-1">
+                            ⚖️ Dinámica de la Emasculación y Contraste Clínico:
+                        </span>
+                        <p id="panel-emasculation-contrast" class="text-slate-300 leading-relaxed">
+                            Contraste de la emasculación...
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -738,9 +907,9 @@
 
     <!-- SCRIPTS -->
     <script>
-        // --- 14 ACONTECIMIENTOS: BROTE vs RESTITUCIÓN & CITAS DEL TEXTO DE FREUD (1911) ---
+        // --- 19 ACONTECIMIENTOS: FASE DE BROTE vs RESTITUCIÓN & CITAS DE FREUD (1911) ---
         const schreberEvents = [
-            // ETAPA 1: 1842 - 1885
+            // ==================== ETAPA 1: 1842 - 1885 ====================
             {
                 id: 0,
                 stage: 1,
@@ -749,6 +918,7 @@
                 title: "Nacimiento y trayectoria de D. P. Schreber",
                 cardTitle: "Nacimiento y familia",
                 clinicalType: "previa",
+                clinicalCategory: "previa",
                 contrastBadge: "Fase Previa & Latente",
                 contrastHeadline: "Desarrollo e Intervalo Libre de Síntomas",
                 contrastExample: "Juventud y formación sin síntomas psiquiátricos manifiestos. Constitución de puntos de fijación pre-edípicos y disciplina paterna ortopédica.",
@@ -761,16 +931,20 @@
                     commentary: "Freud demuestra que la construcción teológica no surge del vacío, sino que reanima la relación primordial infantil con el padre admirado y temido (Moritz Schreber), cuyo régimen pedagógico estricto marcó el cuerpo del niño."
                 },
                 metrics: { narc: 20, lib: 10, rep: 0, rest: 0 },
-                modelStatus: "Investidura Normal de Objeto (Equilibrio Inicial)"
+                modelStatus: "Investidura Normal de Objeto (Equilibrio Inicial)",
+                isFlechsig: false,
+                theoryNotes: "Freud señala que la disciplina ortopédica del padre Moritz Schreber constituye el suelo de las fijaciones pre-edípicas. El Yo aparece integrado; la libido fluye libremente hacia los objetos del mundo exterior. Ninguna señal de retiro narcisístico.",
+                emasculationNotes: "No hay emasculación activa en este período. La identidad de género de Schreber está aún bien asentada en la investidura viril y el ejercicio jurídico. La fijación latente existe, pero no ha encontrado todavía el disparador que la haga emerger."
             },
             {
                 id: 1,
                 stage: 1,
                 stageName: "Etapa previa y primera enfermedad (1842–1885)",
                 yearLabel: "1878",
-                title: "Matrimonio con Sabina y frustración",
-                cardTitle: "Matrimonio y frustración filial",
+                title: "Matrimonio con Sabina y frustración filial",
+                cardTitle: "Matrimonio y frustración",
                 clinicalType: "previa",
+                clinicalCategory: "previa",
                 contrastBadge: "Fase Previa & Latente",
                 contrastHeadline: "Matrimonio y Frustración de la Paternidad",
                 contrastExample: "Matrimonio dichoso pero ensombrecido por la falta de descendencia; repetidos abortos espontáneos que dejan un cauce insatisfecho de libido.",
@@ -783,16 +957,20 @@
                     commentary: "La insatisfacción de la investidura objetal filial generacional crea una fragilidad interna: la libido estancada queda predispuesta a fluir por senderos regresivos ante frustraciones sociales venideras."
                 },
                 metrics: { narc: 30, lib: 30, rep: 5, rest: 0 },
-                modelStatus: "Tensión Libidinal hacia el Objeto"
+                modelStatus: "Tensión Libidinal hacia el Objeto",
+                isFlechsig: false,
+                theoryNotes: "La falta de descendencia crea un estanque libidinal sin ligadura. Freud señala que esta energía sin destino queda disponible para fluir por senderos regresivos ante futuras frustraciones. Es el primer factor etiológico silencioso.",
+                emasculationNotes: "La fantasía de feminización no ha emergido aún. Sin embargo, la frustración filial —no poder ser padre— deja un hueco en la identidad viril que, en el brote, será llenado por la oferta delirante de ser madre cósmica de una nueva humanidad."
             },
             {
                 id: 2,
                 stage: 1,
                 stageName: "Etapa previa y primera enfermedad (1842–1885)",
                 yearLabel: "Otoño 1884",
-                title: "Primera crisis psiquiátrica: Reichstag",
+                title: "Primera crisis psiquiátrica: Candidatura al Reichstag",
                 cardTitle: "1ª Crisis: Hipocondría grave",
                 clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
                 contrastBadge: "1ª Crisis: Hipocondría Grave",
                 contrastHeadline: "Cansancio Nervioso y Agotamiento Fálico",
                 contrastExample: "A los 42 años, tras su candidatura al Reichstag: cansancio cerebral insoportable, rápida consunción corporal, pérdida drástica de peso e hipocondría.",
@@ -805,16 +983,20 @@
                     commentary: "Freud clasifica este primer cuadro como una neurosis narcisista transitoria: el agotamiento social fuerza a la libido a retirarse del mundo exterior y congestionar los órganos somáticos bajo angustia hipocondríaca."
                 },
                 metrics: { narc: 48, lib: 40, rep: 25, rest: 0 },
-                modelStatus: "Retracción parcial de la libido al Yo (Hipocondría)"
+                modelStatus: "Retracción parcial de la libido al Yo (Hipocondría)",
+                isFlechsig: false,
+                theoryNotes: "Primera neurosis narcisista transitoria: la libido se retira parcialmente al Yo e inunda los órganos con angustia hipocondríaca. No hay aún delirio sistematizado ni perseguidor identificado. El fracaso político actúa como factor precipitante.",
+                emasculationNotes: "No hay feminización en este episodio. La hipocondría es predominantemente narcisista-somática. La identidad viril está en tensión pero aún no fracturada. Este cuadro se resolverá con el primer tratamiento de Flechsig."
             },
             {
                 id: 3,
                 stage: 1,
                 stageName: "Etapa previa y primera enfermedad (1842–1885)",
                 yearLabel: "1884–1885",
-                title: "Primer internamiento con Flechsig",
+                title: "Primer internamiento con Flechsig: Transferencia tierna",
                 cardTitle: "Internación con Flechsig",
                 clinicalType: "previa",
+                clinicalCategory: "previa",
                 contrastBadge: "Transferencia Médica",
                 contrastHeadline: "Lazo Afectivo Transferencial hacia el Dr. Flechsig",
                 contrastExample: "Internamiento en Leipzig con Flechsig; recuperación a fines de 1885 con gratitud devota y veneración hacia el médico que le salvó la razón.",
@@ -827,10 +1009,11 @@
                     commentary: "La curación transitoria descansó en el lazo transferencial tierno hacia Flechsig. Mientras el médico ocupó el lugar de padre benévolo, la moción pasiva se mantuvo en un equilibrio defensivo compensado."
                 },
                 metrics: { narc: 35, lib: 55, rep: 10, rest: 5 },
-                modelStatus: "Intensa Investidura Transferencial hacia Flechsig"
+                modelStatus: "Intensa Investidura Transferencial hacia Flechsig",
+                isFlechsig: true,
+                theoryNotes: "Freud considera este lazo transferencial la pieza clave: la moción homosexual pasiva hacia el médico-padre se sublima en devoción agradecida. Mientras Flechsig ocupa el lugar del padre benévolo, el equilibrio se mantiene. Es la cara luminosa del mismo eje que, en el brote, se invertirá en persecución.",
+                emasculationNotes: "La sumisión tierna hacia el médico contiene en germen la moción pasiva que luego emergerá como fantasía de feminización. Es un amor inconsciente que el Yo puede tolerar gracias a la sublimación. En el brote, ese mismo amor reprimido tomará la forma del 'ultraje sexual' por el que Flechsig lo entregará como mujer."
             },
-
-            // ETAPA 2: 1886 - 1893
             {
                 id: 4,
                 stage: 2,
@@ -839,6 +1022,7 @@
                 title: "Reintegración laboral e intervalo saludable",
                 cardTitle: "Intervalo saludable (8 años)",
                 clinicalType: "previa",
+                clinicalCategory: "previa",
                 contrastBadge: "Intervalo Saludable (8 Años)",
                 contrastHeadline: "Compensación por la Sublimación y el Trabajo Judicial",
                 contrastExample: "Ocho años como Presidente del Tribunal Provincial de Leipzig con lucidez impecable, respeto social y completa ausencia de trastornos mentales.",
@@ -851,18 +1035,22 @@
                     commentary: "El período prueba que la fijación puede permanecer latente y silenciosa durante años si la sublimación en las funciones intelectuales y el lazo civil mantienen drenada la energía pulsional."
                 },
                 metrics: { narc: 25, lib: 35, rep: 8, rest: 0 },
-                modelStatus: "Equilibrio Estable y Fluido de Libido"
+                modelStatus: "Equilibrio Estable y Fluido de Libido",
+                isFlechsig: false,
+                theoryNotes: "El período asintomático demuestra que la fijación puede quedar completamente latente si la sublimación en el trabajo intelectual y el lazo civil mantienen drenada la energía pulsional. No hay señal exterior de la tormenta que se aproxima.",
+                emasculationNotes: "Ocho años de gestión judicial impecable confirman la identidad viril consolidada. La tensión interna existe pero es completamente silenciada por el éxito profesional. El nombramiento como Presidente de Sala en 1893 romperá este equilibrio."
             },
 
-            // ETAPA 3: Junio - Noviembre 1893
+            // ==================== ETAPA 3: Junio - Noviembre 1893 ====================
             {
                 id: 5,
                 stage: 3,
                 stageName: "Desencadenamiento del segundo brote (Junio – Noviembre 1893)",
                 yearLabel: "Junio 1893",
-                title: "Designación judicial y fantasía de ser mujer",
+                title: "Designación judicial y fantasía en duermevela de ser mujer",
                 cardTitle: "Fantasía de ser mujer",
                 clinicalType: "brote",
+                clinicalCategory: "desencadenamiento",
                 contrastBadge: "Desencadenamiento del Brote",
                 contrastHeadline: "La Fantasía en Duermevela de Ser Mujer",
                 contrastExample: "En duermevela surge involuntariamente: 'qué hermoso sería ser una mujer sometida al acoplamiento'; la rechaza de inmediato con enérgica indignación viril.",
@@ -875,7 +1063,10 @@
                     commentary: "El nombramiento como Presidente de Sala en Dresde reactivó la exigencia ante la figura paterna. La fantasía de emasculación pasiva es sentida por el Yo como un ataque inadmisible, desatando la defensa patológica."
                 },
                 metrics: { narc: 55, lib: 80, rep: 45, rest: 0 },
-                modelStatus: "Conflicto Agudo contra la Barrera de Represión"
+                modelStatus: "Conflicto Agudo contra la Barrera de Represión",
+                isFlechsig: true,
+                theoryNotes: "El desencadenamiento se produce exactamente en el umbral del sueño: la moción homosexual pasiva perfora la conciencia sin mediación simbólica. La fantasía de ser mujer sometida al acoplamiento revela el núcleo de la moción reprimida dirigida hacia Flechsig y, detrás de él, hacia el padre.",
+                emasculationNotes: "⚡ CLAVE CLÍNICA — BROTE: La fantasía de feminización aparece como AMENAZA EXTRAÑA y es rechazada con 'enérgica indignación viril'. El Yo la percibe como un ataque inadmisible a su integridad. Esta repulsa es el mecanismo que, al fracasar, desatará toda la maquinaria persecutoria. Nada de misión redentora aquí: sólo terror."
             },
             {
                 id: 6,
@@ -883,12 +1074,13 @@
                 stageName: "Desencadenamiento del segundo brote (Junio – Noviembre 1893)",
                 yearLabel: "1º Oct 1893",
                 title: "Asunción, insomnio, crujidos e intento suicida",
-                cardTitle: "Colapso, crujidos y suicidio",
+                cardTitle: "Colapso y suicidio",
                 clinicalType: "brote",
+                clinicalCategory: "desencadenamiento",
                 contrastBadge: "Fase de Brote: Colapso y Alucinaciones",
                 contrastHeadline: "Insomnio Martirizador, Crujidos e Intentos Suicidas",
                 contrastExample: "Sobrecarga extrema en Dresde; insomnio invencible a somníferos, 'crujidos' incesantes en las paredes con intención de martirizarlo y desesperación suicida en la bañera.",
-                symptomChips: ["Insomnio martirizador", "Crujidos en la pared", "Intentos de suicidio", "Angustia"],
+                symptomChips: ["Insomnio martirizador", "Crujidos en la pared", "Intentos de suicidio", "Angustia", "Aviso de defunción", "Desesperación suicida en la bañera"],
                 freudRef: {
                     page: "AE XII, págs. 21, 42-43",
                     section: "Sección I y II: Historial e Interpretación",
@@ -897,175 +1089,703 @@
                     commentary: "La represión habitual fracasa. Al no existir todavía un delirio que dé ligadura a la pulsión, la energía no tramitada invade el Yo como terror pánico y fenómenos elementales acústicos."
                 },
                 metrics: { narc: 72, lib: 90, rep: 70, rest: 5 },
-                modelStatus: "Fractura de la Barrera y Angustia Pánica"
+                modelStatus: "Fractura de la Barrera y Angustia Pánica",
+                isFlechsig: false,
+                theoryNotes: "La represión habitual fracasa totalmente. Al no existir todavía un delirio que dé ligadura a la pulsión desbordada, la energía no tramitada invade el Yo como angustia pánica y fenómenos elementales acústicos (crujidos). Los intentos de suicidio reflejan la desesperación ante el derrumbe del Yo.",
+                emasculationNotes: "No hay feminización activa en este momento, pero el colapso del Yo viril está en marcha. La angustia sin nombre de este período es el antecedente directo de los síntomas persecutorios e hipocondríacos que seguirán."
             },
 
-            // ETAPA 4: Noviembre 1893 - 1894
+            // ==================== ETAPA 4: FASE DE BROTE AGUDO (1893–1894) ====================
+            // --- BLOQUE 1: SÍNTOMAS PERSECUTORIOS (Proyección, Flechsig, Voces, Humillación, Intelecto) ---
             {
                 id: 7,
                 stage: 4,
                 stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
                 yearLabel: "Nov 1893",
-                title: "Reinternamiento en Leipzig y voces alucinadas",
-                cardTitle: "Estupor, poluciones y voces",
+                title: "Estupor catatónico, inmovilidad muda y poluciones masivas",
+                cardTitle: "Estupor catatónico",
                 clinicalType: "brote",
-                contrastBadge: "Fase de Brote: Invasión Somática y Alucinatoria",
-                contrastHeadline: "Estupor, Poluciones Masivas y Retorno Alucinado",
-                contrastExample: "Tras 4 días de viaje de su esposa: inmovilidad en estupor mudo, poluciones nocturnas masivas involuntarias y voces alucinadas incesantes que lo torturan día y noche.",
-                symptomChips: ["Estupor alucinatorio", "Poluciones masivas", "Voces alucinadas", "Inmovilidad"],
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Invasión Somática",
+                contrastHeadline: "Estupor Mudo y Poluciones Masivas Involuntarias",
+                contrastExample: "Tras ausentarse su esposa: inmovilidad en estupor mudo continuo y poluciones nocturnas masivas involuntarias que delatan la invasión pulsional en el cuerpo.",
+                symptomChips: ["Estupor catatónico", "Poluciones masivas involuntarias", "Inmovilidad muda", "Invasión pulsional al soma"],
                 freudRef: {
                     page: "AE XII, págs. 42-43",
                     section: "Sección II: Intentos de interpretación",
-                    topic: "El retorno de lo reprimido desde afuera como voces",
-                    quote: "El viaje de su mujer precipitó el desenlace. Desprovisto de ese ancla en la realidad, Schreber cae en estupor y padece poluciones seminales masivas. Al mismo tiempo, el reproche reprimido retorna desde el exterior bajo la forma de voces alucinadas que no le conceden reposo.",
-                    commentary: "Freud ilustra el retorno de lo reprimido: la pulsión rechazada emerge en el cuerpo como eyaculaciones involuntarias y en la percepción como voces exteriores que formulan los reproches de la censura."
+                    topic: "El estupor y las poluciones como eclosión somática de la libido",
+                    quote: "El viaje de su mujer precipitó el desenlace. Desprovisto de ese ancla en la realidad, Schreber cae en estupor y padece poluciones seminales masivas. La pulsión reprimida irrumpe directamente sobre el cuerpo ante el colapso de la tramitación simbólica.",
+                    commentary: "Freud demuestra que el estupor no es apatía sino saturación libidinal: el Yo queda paralizado por la embestida de la moción pasiva que no logra ligar."
                 },
-                metrics: { narc: 85, lib: 95, rep: 90, rest: 10 },
-                modelStatus: "Retracción Masiva de Libido hacia el Cuerpo"
+                metrics: { narc: 82, lib: 95, rep: 85, rest: 5 },
+                modelStatus: "Estupor y Saturación Libidinal Somática",
+                isFlechsig: true,
+                theoryNotes: "El estupor catatónico marca el momento de derrumbe de las defensas yoicas: la libido no descargada inunda el organismo. Las poluciones involuntarias masivas son el primer signo físico de la sumisión pasiva forzada que el Yo rechaza.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN: El cuerpo 'cede' a la excitación pasiva contra la voluntad viril del Yo. Las poluciones nocturnas son vividas como una profanación corporal involuntaria que anticipa la trama de la feminización."
             },
             {
                 id: 8,
                 stage: 4,
                 stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
-                yearLabel: "Primavera 1894",
-                title: "Destrucción corporal y «Sepultamiento del mundo»",
-                cardTitle: "Destrucción visceral & Fin del Mundo",
+                yearLabel: "Nov–Dic 1893",
+                title: "Voces alucinadas incesantes: El retorno de lo reprimido desde afuera",
+                cardTitle: "Voces alucinadas",
                 clinicalType: "brote",
-                contrastBadge: "Fase de Brote: Catástrofe e Hipocondría Extrema",
-                contrastHeadline: "Destrucción de Órganos, Cadáver Leproso y Sepultamiento del Mundo",
-                contrastExample: "Certeza de vivir sin estómago (o con un 'estómago de judío'), sin pulmones, médula espinal bombeada por los pies, 'gusano pulmonar', cráneo comprimido por 'máquina de apretar la cabeza' manejada por diablillos con torniquete, y la humanidad aniquilada ('hombres hechos a la ligera').",
-                symptomChips: ["Estómago de judío", "Gusano pulmonar", "Cadáver leproso", "Fin del mundo", "Hombres a la ligera"],
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Percepción Alucinada",
+                contrastHeadline: "Tortura Acústica Continua y Retorno Alucinado de la Censura",
+                contrastExample: "Voces alucinadas incesantes que no le conceden reposo día y noche, formulando injurias, reproches y órdenes continuas transmitidas por hilos nerviosos.",
+                symptomChips: ["Voces alucinadas incesantes", "Retorno de lo reprimido desde afuera", "Tortura acústica continua", "Injuria alucinatoria"],
                 freudRef: {
-                    page: "AE XII, págs. 64-66",
-                    section: "Sección III: Sobre el mecanismo de la paranoia",
-                    topic: "El 'fin del mundo' como desasimiento masivo de la libido",
-                    quote: "El 'sepultamiento del mundo' no es una mera metáfora: es la proyección al exterior del desasimiento radical de la libido respecto de personas y cosas. Y esa inmensa energía retirada no se destruye: refluye sobre el propio Yo, produciendo el colosal delirio hipocondríaco de destrucción de órganos.",
-                    commentary: "El 'fin del mundo' es la consecuencia psíquica del retiro de catexis del mundo exterior. Al inundarse el Yo con la libido arrancada, el cuerpo propio experimenta la vivencia de pudrición, órganos desgarrados y cadáver leproso."
+                    page: "AE XII, págs. 42-44",
+                    section: "Sección II: Intentos de interpretación",
+                    topic: "El retorno de lo reprimido bajo la forma de alucinaciones auditivas",
+                    quote: "El reproche reprimido retorna desde el exterior bajo la forma de voces alucinadas que no le conceden reposo. Lo que fue cancelado adentro como juicio retorna desde afuera como percepción auditiva hostil.",
+                    commentary: "Mecanismo paranoico canónico: la censura y la culpa inconsciente se proyectan en el mundo exterior y toman voz viva para martirizar al sujeto."
                 },
-                metrics: { narc: 100, lib: 10, rep: 100, rest: 15 },
-                modelStatus: "Catástrofe Libidinal: Objeto Aniquilado, Yo Hiperinvestido"
+                metrics: { narc: 85, lib: 75, rep: 88, rest: 5 },
+                modelStatus: "Retorno Alucinado de la Censura en Percepción Externa",
+                isFlechsig: true,
+                theoryNotes: "En la paranoia, lo abolido internamente retorna desde lo real exterior. Las voces alucinadas materializan el conflicto entre la exigencia pulsional y la censura moral implacable.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN: Las voces comienzan a acusarlo y escarnecerlo por su debilidad, llamándolo despectivamente y preparando la acusación central de sometimiento sexual."
             },
             {
                 id: 9,
                 stage: 4,
                 stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
-                yearLabel: "Junio 1894",
-                title: "Almicidio, Flechsig y traslados (Coswig y Sonnenstein)",
-                cardTitle: "Almicidio y celda en Sonnenstein",
+                yearLabel: "Dic 1893",
+                title: "Acusación de «Almicidio» (Seelenmord): Robo sacrílego del alma por Flechsig",
+                cardTitle: "«Almicidio» (Flechsig)",
                 clinicalType: "brote",
-                contrastBadge: "Fase de Brote: Delirio Persecutorio Feroz",
-                contrastHeadline: "El 'Almicidio', Flechsig Perseguidor y Torturas por Milagros",
-                contrastExample: "Acusa a Flechsig de 'almicidio' (robo del alma) y complot para entregarlo al abuso sexual; confinado en celda de dementes de Sonnenstein, torturado por 'milagros' y voces injuriosas en el retrete: '¿Por qué no c... usted?' forzándolo a responder 'Quizá porque soy idiota'.",
-                symptomChips: ["Almicidio (robo de alma)", "Flechsig perseguidor", "Tortura por milagros", "Celda de dementes"],
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Eje Flechsig",
+                contrastHeadline: "Flechsig Acusado de 'Almicida' (Seelenmord): Despojo del Alma",
+                contrastExample: "Schreber denuncia formalmente que su médico cometió un sacrílego 'almicidio': se apoderó de sus nervios y de su alma mediante maquinaciones magnéticas criminales.",
+                symptomChips: ["Acusación de «Almicidio» (Seelenmord)", "Robo sacrílego del alma", "Flechsig verdugo primordial", "Inversión del amor en odio"],
                 freudRef: {
-                    page: "AE XII, págs. 43, 59-60",
+                    page: "AE XII, págs. 37-39, 59-60",
                     section: "Sección III: Sobre el mecanismo de la paranoia",
-                    topic: "La proyección: 'Yo no lo amo; lo odio, porque él me persigue'",
-                    quote: "El perseguidor es la persona antaño amada. La moción homosexual hacia Flechsig es negada y proyectada al exterior: 'Yo no lo amo; lo odio, porque él me persigue, me roba el alma (almicidio) y conspira para entregarme al ultraje sexual'. El delirio persecutorio es el escudo que protege al Yo de su propia pulsión.",
-                    commentary: "La contradicción paranoica clásica: la proposición inconsciente de amor homosexual se transforma mediante la proyección en persecución hostil del médico; Dios y Flechsig se vuelven torturadores implacables."
+                    topic: "La proyección: 'Yo no lo amo; lo odio porque él me persigue y me roba el alma'",
+                    quote: "El perseguidor no es otro que la persona antaño amada y venerada. Schreber acusa a Flechsig de 'almicidio', crimen por el cual se apodera de su alma. La moción homosexual hacia el médico es reprimida y proyectada.",
+                    commentary: "La transferencia amorosa tierna de 1884 se invierte reactivamente: la fantasía de entrega amorosa deviene el crimen de robo sacrílego del alma."
                 },
-                metrics: { narc: 95, lib: 35, rep: 90, rest: 35 },
-                modelStatus: "Proyección Persecutoria Activa contra el Objeto"
+                metrics: { narc: 88, lib: 40, rep: 90, rest: 10 },
+                modelStatus: "Proyección Persecutoria Focalizada en Flechsig",
+                isFlechsig: true,
+                theoryNotes: "La fórmula de la proyección paranoica: 'Yo (varón) lo amo a él (Flechsig)' se transmuta en 'Yo no lo amo; lo odio porque él me persigue'. El amor reprimido se convierte en odio proyectado.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN: El almicidio es el despojo de la autonomía psíquica viril: Flechsig le arrebata el alma para someterlo indefenso a designios perversos ajenos."
             },
-
-            // ETAPA 5: Noviembre 1895
             {
                 id: 10,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Dic 1893 – Ene 1894",
+                title: "Complot de abusos sexuales por enfermeros y «dejarlo olvidado» a la descomposición",
+                cardTitle: "Complot de abusos",
+                clinicalType: "brote",
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Eje Flechsig",
+                contrastHeadline: "Entrega al Ultraje Sexual por Enfermeros y Abandono a la Putrefacción",
+                contrastExample: "Certeza de que Flechsig conspira para entregarlo al asilo, hacerlo violar físicamente por los enfermeros como prostituta y luego «dejarlo olvidado» a la descomposición cadavérica.",
+                symptomChips: ["Entrega a abusos sexuales por enfermeros", "«Dejarlo olvidado» a la descomposición", "Complot de prostitución forzada", "Degradación criminal del Yo"],
+                freudRef: {
+                    page: "AE XII, págs. 20, 39, 43",
+                    section: "Sección II: Intentos de interpretación",
+                    topic: "La fantasía de prostitución como ultraje abominable",
+                    quote: "En esta primera fase del delirio, la transformación en mujer le parece al enfermo un ultraje inaudito concebido con intenciones persecutorias: cree que se conspira para entregarlo al abuso sexual y luego abandonarlo a la putrefacción.",
+                    commentary: "La emasculación en el brote no tiene nada de mística ni sagrada: es experimentada como agresión prostibularia, humillación física y abandono a la carroña."
+                },
+                metrics: { narc: 90, lib: 35, rep: 92, rest: 8 },
+                modelStatus: "Terror al Ultraje Sexual y al Abandono Cadavérico",
+                isFlechsig: true,
+                theoryNotes: "En el brote la feminización es vivida con horror pánico: ser mujer equivale a ser víctima de violación por los mozos del sanatorio y ser arrojado al olvido para pudrirse. No hay aquí ningún fin redentor.",
+                emasculationNotes: "🎯 BROTE — CLAVE DEL CONTRASTE: La emasculación en esta fase es CRIMEN, ABUSO Y HUMILLACIÓN PROSTIBULARIA. Schreber resiste con cólera viril. En la etapa de restitución (id=29) este mismo acto se invertirá en misión sagrada fecundada por Dios."
+            },
+            {
+                id: 11,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Ene 1894",
+                title: "Desdoblamiento anímico y fragmentación: «El pequeño Flechsig» en el cráneo",
+                cardTitle: "«El pequeño Flechsig»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Eje Flechsig",
+                contrastHeadline: "Fragmentación Alucinada: 'El Pequeño Flechsig' Anidado en el Cráneo",
+                contrastExample: "Flechsig se divide en partículas de alma: surge 'el pequeño Flechsig' (der kleine Flechsig), un ente diminuto alucinado en su propia cabeza que lo vigila, escarnece y tortura.",
+                symptomChips: ["«El pequeño Flechsig»", "Desdoblamiento de almas", "Acoso craneal alucinado", "Descomposición del perseguidor"],
+                freudRef: {
+                    page: "AE XII, págs. 38, 52-53",
+                    section: "Sección II y III: Descomposición de la persona del perseguidor",
+                    topic: "La fragmentación defensiva de la figura del perseguidor",
+                    quote: "La persona del perseguidor se fragmenta: aparece 'el pequeño Flechsig', una figura disminuida y multiplicada que anida en su cabeza. Esta descomposición de la figura hostil es una estratagema del trabajo defensivo para debilitar la omnipotencia del objeto investido.",
+                    commentary: "Freud explica que la fragmentación en almas parciales busca pulverizar la imagen unitaria y abrumadora del médico amado/odiado."
+                },
+                metrics: { narc: 91, lib: 30, rep: 92, rest: 10 },
+                modelStatus: "Fragmentación Alucinatoria del Perseguidor en el Cráneo",
+                isFlechsig: true,
+                theoryNotes: "La pulverización del perseguidor en fragmentos diminutos evidencia el combate defensivo del Yo por restarle poder a la figura paterna que lo asedia desde el interior del pensamiento.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN: El pequeño Flechsig alojado en el cráneo vigila cada intento de defensa viril, burlándose con sarcasmo de cualquier pretensión de autonomía."
+            },
+            {
+                id: 12,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Ene–Feb 1894",
+                title: "Compulsión a pensar (Denkzwang): La inquisición «¿En qué piensa usted ahora?»",
+                cardTitle: "Compulsión a pensar",
+                clinicalType: "brote",
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Acoso Mental",
+                contrastHeadline: "Secuestro del Pensamiento: '¿En qué piensa usted ahora?'",
+                contrastExample: "Interrupción inquisitorial constante de sus pensamientos por voces de los rayos y Flechsig que le exigen: '¿En qué piensa usted ahora?', obligándolo a pensar sin descanso para no perder el ser.",
+                symptomChips: ["Compulsión a pensar (Denkzwang)", "«¿En qué piensa usted ahora?»", "Secuestro mental alucinado", "Vigilancia inquisitorial"],
+                freudRef: {
+                    page: "AE XII, págs. 25-27, 43",
+                    section: "Sección I: Historial clínico",
+                    topic: "El Denkzwang y la extorsión permanente del pensamiento",
+                    quote: "Schreber no puede permitirse un instante de tregua intelectual: una compulsión a pensar (Denkzwang) le impone una actividad mental ininterrumpida. Si calla, las voces lo asaltan de inmediato con la pregunta inquisitorial: '¿En qué piensa usted ahora?'..",
+                    commentary: "El síntoma revela la invasión total de la esfera íntima: el sujeto no es dueño ni de su propio silencio; su pensamiento es permanentemente auditado y extorsionado."
+                },
+                metrics: { narc: 92, lib: 25, rep: 93, rest: 10 },
+                modelStatus: "Invasión y Extorsión Ininterrumpida del Pensamiento",
+                isFlechsig: true,
+                theoryNotes: "El Denkzwang muestra la pérdida radical de la intimidad psíquica: el perseguidor ha colonizado el aparato de pensar del sujeto, convirtiendo la conciencia en un tribunal continuo.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN: La extorsión mental despoja a Schreber de su atributo más valorado como magistrado: el libre juicio. La soberanía viril del intelecto es avasallada por el perseguidor."
+            },
+            {
+                id: 13,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "Humillación escatológica en el retrete: «¿Por qué no c... usted? Porque soy un idiota»",
+                cardTitle: "Humillación retrete",
+                clinicalType: "brote",
+                clinicalCategory: "brote-humillacion",
+                contrastBadge: "Síntoma Persecutorio: Humillación Escatológica",
+                contrastHeadline: "Bloqueo Anal Milagroso y Respuesta Auto-Degradante Forzada",
+                contrastExample: "Al sentarse en el retrete los milagros le taponan el vientre mientras las voces se mofan: '¿Por qué no c... usted?', obligándolo a someterse a la fórmula degradante: 'Porque soy un idiota'.",
+                symptomChips: ["«¿Por qué no c... usted?»", "«Porque soy un idiota»", "Bloqueo anal milagroso", "Humillación escatológica"],
+                freudRef: {
+                    page: "AE XII, págs. 29-30, 43",
+                    section: "Sección I y II: El milagro de la evacuación obstruida",
+                    topic: "La humillación anal y la regresión sádico-escatológica",
+                    quote: "El milagro de la evacuación obstruida y la humillación ante el retrete pertenecen al estrato más arcaico del martirio: las voces lo acosan preguntándole con sorna '¿por qué no caga usted?', obligándolo a la respuesta vergonzante: 'porque soy un idiota'.",
+                    commentary: "Freud destaca la regresión al estrato pulsional anal: la función esfinteriana es convertida en escena pública de escarnio y degradación infantil."
+                },
+                metrics: { narc: 93, lib: 20, rep: 94, rest: 12 },
+                modelStatus: "Regresión Sádico-Anal y Rebajamiento Humillante del Yo",
+                isFlechsig: false,
+                theoryNotes: "La regresión sádico-anal ataca las defensas de pudor y dignidad. La exigencia de declarar 'soy un idiota' formaliza la abdicación forzada de la investidura yoica.",
+                emasculationNotes: "⚠️ BROTE — HUMILLACIÓN MÁXIMA: Este es el punto más bajo de la degradación: el prestigioso jurista es reducido a un infante burlado en el retrete, despojado de toda majestad fálica."
+            },
+            {
+                id: 14,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "Dios ataca su cuerpo e intenta aniquilar su intelecto (Complot cósmico)",
+                cardTitle: "Dios ataca el intelecto",
+                clinicalType: "brote",
+                clinicalCategory: "brote-persecucion",
+                contrastBadge: "Síntoma Persecutorio: Persecución Divina",
+                contrastHeadline: "Dios como Perseguidor: Asedio al Intelecto y a la Cordura",
+                contrastExample: "Dios mismo entra en la conspiración: atraído por los nervios de Schreber, lanza ataques continuos a su organismo e intenta volverlo imbécil o loco para desasirse de él.",
+                symptomChips: ["Dios ataca su cuerpo", "Intento de aniquilar su intelecto", "Complot divino hostil", "Tentativa de imbecilización"],
+                freudRef: {
+                    page: "AE XII, págs. 30-32, 51-52",
+                    section: "Sección II: Intentos de interpretación",
+                    topic: "Dios implicado en el complot persecutorio contra la razón de Schreber",
+                    quote: "Dios mismo resulta cómplice del complot: solo conoce hombres muertos y no sabe tratar a los vivos. Ante la resistencia de Schreber, Dios ataca su cuerpo e intenta aniquilar su intelecto para convertirlo en un idiota y librarse de su atracción nerviosa.",
+                    commentary: "Freud demuestra que la figura de Dios en el brote absorbe los rasgos del padre punitivo que castiga la desobediencia mental del hijo."
+                },
+                metrics: { narc: 95, lib: 18, rep: 95, rest: 12 },
+                modelStatus: "Dios Hostil: Embate Punitivo contra la Inteligencia",
+                isFlechsig: false,
+                theoryNotes: "La teología paranoica inicial es hostil: Dios no es benévolo sino un verdugo cósmico que teme la atracción de los nervios de Schreber y busca destruirlo intelectualmente.",
+                emasculationNotes: "🎯 BROTE — PERSECUCIÓN DIVINA: Dios quiere 'aniquilar su entendimiento' para que la feminización sea pasiva y sumisa sin juicio crítico. La resistencia viril sigue en pie batallando contra el Orden del Mundo desquiciado."
+            },
+
+            // --- BLOQUE 2: SÍNTOMAS HIPOCONDRÍACOS SOMÁTICOS (Estasis Libidinal en Órganos, Despedazamiento) ---
+            {
+                id: 15,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "Destrucción visceral hipocondríaca: Vivir sin estómago, esófago ni intestinos",
+                cardTitle: "Destrucción visceral",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Vaciado Somático",
+                contrastHeadline: "Vaciado Anatómico Alucinado y Pérdida de Órganos Vitales",
+                contrastExample: "Schreber asegura vivir largo tiempo sin estómago, sin esófago y casi sin intestinos; comida deglutida que desaparece en un cuerpo hueco y desvitalizado.",
+                symptomChips: ["Vivir sin estómago ni esófago", "Intestinos desgarrados", "Médula espinal succionada", "Destrucción visceral masiva"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 65-66",
+                    section: "Sección III: Sobre el mecanismo de la paranoia",
+                    topic: "La hipocondría como estasis libidinal visceral",
+                    quote: "Afirmaba que durante largo tiempo había vivido sin estómago, sin intestinos, casi sin pulmones, con el esófago desgarrado; que había tragado parte de su propia laringe. La hipocondría psicótica traduce la inundación libidinal del propio cuerpo.",
+                    commentary: "Al cancelarse la investidura del mundo, la libido refluye hacia el propio soma y produce el delirio de destrucción de órganos y vacío anatómico."
+                },
+                metrics: { narc: 97, lib: 14, rep: 97, rest: 12 },
+                modelStatus: "Estasis Libidinal: Aniquilación Alucinada de Órganos Internos",
+                isFlechsig: false,
+                theoryNotes: "En la hipocondría esquizo-paranoica el cuerpo pierde su unidad imaginaria: el sujeto experimenta el despedazamiento interno y la carencia literal de vísceras vitales.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: El vaciado de órganos internos atestigua la demolición de la coraza corporal viril; el cuerpo queda transformado en un saco informe a merced de fuerzas ajenas."
+            },
+            {
+                id: 16,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "El «Gusano pulmonar» (Lungenwurm): Parásito milagroso devorador de entrañas",
+                cardTitle: "«Gusano pulmonar»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Parasitosis Interna",
+                contrastHeadline: "El 'Gusano Pulmonar' (Lungenwurm): Corrosión Parasitaria Interna",
+                contrastExample: "Alucinación somática lacerante de un monstruoso 'gusano pulmonar' (Lungenwurm) alojado en su tórax que carcome sus tejidos respiratorios y le pudre los pulmones.",
+                symptomChips: ["«Gusano pulmonar» (Lungenwurm)", "Carcoma pulmonar milagrosa", "Parasitosis alucinatoria visceral", "Asfixia por corrosión interna"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 65",
+                    section: "Sección I y III: Historial clínico y Mecanismo",
+                    topic: "El gusano pulmonar como condensación del sufrimiento hipocondríaco",
+                    quote: "Un horroroso 'gusano pulmonar' le devoraba las entrañas respiratorias. Estas quejas hipocondríacas denotan la congestión de la libido desasida del mundo, que ahora ataca al propio soma bajo ropajes destructivos.",
+                    commentary: "Freud interpreta el gusano como la traducción somática de la pulsión desarticulada que carcome al sujeto desde adentro."
+                },
+                metrics: { narc: 98, lib: 12, rep: 98, rest: 12 },
+                modelStatus: "Parasitosis Libidinal Visceral: Devoración de Entrañas",
+                isFlechsig: false,
+                theoryNotes: "El gusano pulmonar representa la invasión parasitaria del cuerpo: la energía libidinal sin tramitar es sentida como una criatura viva hostil que destruye el órgano vital de la respiración.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: La destrucción respiratoria por el gusano complementa la mutilación corporal que precede al colapso del cuerpo masculino."
+            },
+            {
+                id: 17,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "«Estrechamiento del tórax»: Asfixia milagrosa y compresión de costillas",
+                cardTitle: "Estrechamiento torácico",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Asfixia Mecánica",
+                contrastHeadline: "Compresión Milagrosa de la Caja Torácica y Falta de Aire",
+                contrastExample: "Los milagros comprimen brutalmente su caja torácica, estrechando las costillas hacia adentro para aplastar sus pulmones e impedirle respirar.",
+                symptomChips: ["«Estrechamiento del tórax»", "Compresión milagrosa de costillas", "Asfixia alucinada forzada", "Angustia respiratoria somatizada"],
+                freudRef: {
+                    page: "AE XII, págs. 21-22",
+                    section: "Sección I: Historial clínico",
+                    topic: "El milagro del estrechamiento del tórax y la opresión física",
+                    quote: "Sufría el 'milagro del estrechamiento del tórax', por el cual sus costillas eran aproximadas violentamente hasta hacerle imposible la respiración. El aparato ortopédico paterno retorna aquí como milagro punitivo sobre el pecho.",
+                    commentary: "El síntoma reedita la rigidez corporal impuesta por los aparatos ortopédicos infantiles de Moritz Schreber (aparatos para enderezar el tórax)."
+                },
+                metrics: { narc: 97, lib: 14, rep: 97, rest: 12 },
+                modelStatus: "Opresión Mecánica Somatizada de la Caja Torácica",
+                isFlechsig: false,
+                theoryNotes: "El estrechamiento torácico combina la angustia de asfixia con el retorno de las disciplinas ortopédicas infantiles: el cuerpo del niño aprisionado en arneses paternos reaparece como milagro divino persecutorio.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: El pecho masculino es oprimido y quebrado; la coraza viril del torso es literalmente aplastada por los milagros."
+            },
+            {
+                id: 18,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "«Putrefacción del abdomen»: Necrosis de las vísceras y hedor cadavérico",
+                cardTitle: "Putrefacción abdominal",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Necrosis Visceral",
+                contrastHeadline: "Necrosis y Descomposición Putrefacta del Vientre en Vida",
+                contrastExample: "Certeza de que su abdomen se encuentra podrido y en abierta descomposición cadavérica, despidiendo hedor fétido mientras sus entrañas se licúan.",
+                symptomChips: ["«Putrefacción del abdomen»", "Necrosis visceral en vida", "Hedor cadavérico alucinado", "Descomposición de las entrañas"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 65-66",
+                    section: "Sección III: Sobre el mecanismo de la paranoia",
+                    topic: "La putrefacción visceral como estasis libidinal masiva",
+                    quote: "Afirmaba que la putrefacción había hecho presa de su abdomen. Cuando la investidura libidinal es arrancada del mundo exterior y arrojada sobre el Yo, los órganos somáticos se convierten en focos de sufrimiento y necrosis imaginaria.",
+                    commentary: "La hipocondría de putrefacción señala la vivencia de ser un organismo biológico ya muerto que continúa sintiendo el proceso de su propia descomposición."
+                },
+                metrics: { narc: 98, lib: 12, rep: 98, rest: 12 },
+                modelStatus: "Necrosis y Putrefacción Visceral Hipocondríaca",
+                isFlechsig: false,
+                theoryNotes: "El abdomen descompuesto es la experiencia de la putrefacción interna: el sujeto se vive como materia fecal y carroña, polo opuesto de la futura regeneración cósmica.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: Las vísceras masculinas se pudren; el abdomen antes fuerte del juez queda rebajado a fango en descomposición."
+            },
+            {
+                id: 19,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "«Estómago de judío»: Injerto milagroso de un órgano degradado y ajeno",
+                cardTitle: "«Estómago de judío»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Metamorfosis de Órganos",
+                contrastHeadline: "Injerto Milagroso Extraño: El 'Estómago de Judío'",
+                contrastExample: "Tras la destrucción de su estómago original, los milagros le implantan un 'estómago de judío' (Judenmagen), un órgano extraño, degradado e indeseable que le provoca rechazo atroz.",
+                symptomChips: ["«Estómago de judío» (Judenmagen)", "Injerto visceral milagroso ajeno", "Órgano implantado degradado", "Metamorfosis anatómica forzada"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 30",
+                    section: "Sección I y II: El martirio de los milagros divinos",
+                    topic: "La implantación de órganos ajenos y la alteración de la identidad corporal",
+                    quote: "Schreber relata que Dios le colocó un 'estómago de judío' en reemplazo del que había sido destruido. Esta sustitución grotesca de partes corporales ilustra la maleabilidad delirante del soma bajo la presión de la culpa y la defensa.",
+                    commentary: "El estigma de 'judío' en la Alemania decimonónica condensaba la alteridad repudiada: el milagro le impone un órgano vilipendiado como señal de degradación."
+                },
+                metrics: { narc: 96, lib: 15, rep: 96, rest: 15 },
+                modelStatus: "Alteración Anatómica Grotesca por Implante Milagroso",
+                isFlechsig: false,
+                theoryNotes: "El injerto del 'estómago de judío' simboliza la invasión del cuerpo por una identidad ajena y estigmatizada: la pureza del Yo aristocrático sajón es violada mediante prótesis milagrosas abominables.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: Su propio cuerpo ya no le pertenece: es un ensamblaje de piezas sustitutas extrañas, preparando el terreno para la sustitución de sus genitales masculinos."
+            },
+            {
+                id: 20,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera–Verano 1894",
+                title: "«Cadáver leproso que lleva a otro cadáver leproso»: La cumbre de la hipocondría",
+                cardTitle: "«Cadáver leproso»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Muerte en Vida",
+                contrastHeadline: "La Muerte en Vida: Un Cadáver Leproso Cargando a Otro",
+                contrastExample: "La imagen límite del sufrimiento: se ve a sí mismo como un cadáver leproso viviente que, a su vez, debe cargar sobre sus espaldas a otro cadáver leproso en putrefacción contagiosa.",
+                symptomChips: ["«Cadáver leproso que lleva a otro cadáver leproso»", "Vivencia de ser un muerto viviente", "Lepra y putrefacción contagiosa", "Horror hipocondríaco absoluto"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 65-66",
+                    section: "Sección III: Sobre el mecanismo de la paranoia",
+                    topic: "El cadáver leproso: nadir de la existencia desasida de la libido",
+                    quote: "Schreber describe su estado como el de un 'cadáver leproso que lleva a otro cadáver leproso'. Esta fórmula desesperada cifra el abismo de la hipocondría psicótica: el Yo ya ha muerto, pero sigue penando en una carne putrefacta y duplicada.",
+                    commentary: "Una de las frases clínicas más estremecedoras de la psiquiatría universal: la duplicación del cadáver denota la escisión del sujeto que presencia su propia muerte biológica."
+                },
+                metrics: { narc: 99, lib: 10, rep: 99, rest: 10 },
+                modelStatus: "Nadir Hipocondríaco: Vivencia Absoluta de Muerte en Vida",
+                isFlechsig: false,
+                theoryNotes: "La imagen del 'cadáver leproso que lleva a otro cadáver leproso' formaliza el colapso del narcisismo positivo: el Yo no es más que carroña que carga a su propio doble podrido.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: La masculinidad está totalmente muerta; el sujeto no es varón ni mujer todavía, sino un muerto viviente putrefacto sin destino."
+            },
+            {
+                id: 21,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Julio 1894",
+                title: "«Máquina para comprimir la cabeza»: Tortura mecánica operada por diablillos",
+                cardTitle: "Máquina en la cabeza",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Tortura Mecánica",
+                contrastHeadline: "Torniquete Craneal Mecánico Accionado por Diablillos",
+                contrastExample: "Padece la infernal 'máquina de apretar la cabeza' (Kopfzusammendrückungsmaschine): un aparato atornillado a su cráneo cuyos torniquetes son apretados por diablillos para fracturarle la bóveda craneal.",
+                symptomChips: ["«Máquina para comprimir la cabeza»", "Torniquetes craneales milagrosos", "Diablillos mecánicos torturadores", "Cefalea atroz milagrosa"],
+                freudRef: {
+                    page: "AE XII, pág. 21",
+                    section: "Sección I: Historial clínico",
+                    topic: "Aparatos mecánicos de tortura y pedagogía ortopédica paterna",
+                    quote: "Padeció dolores inauditos causados por una 'máquina para comprimir la cabeza', cuyos tornillos eran manipulados por diablillos. Estos dispositivos mecánicos de tortura alucinan la extrema opresión psíquica y reactivan los artilugios ortopédicos del padre.",
+                    commentary: "Articulación histórica capital: Moritz Schreber inventó corsés y barras de hierro de compresión craneal infantil. En el brote retornan como máquinas de martirio atornilladas por diablillos."
+                },
+                metrics: { narc: 95, lib: 18, rep: 94, rest: 18 },
+                modelStatus: "Aparato Mecánico de Tortura Craneal sobre el Yo",
+                isFlechsig: false,
+                theoryNotes: "El aparato de influenciar y torturar mecánicamente el cuerpo revela la reactivación sádica de la pedagogía paterna: la 'educación física' alemana deviene máquina infernal de aplastamiento.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: La cabeza, sede del intelecto viril y de la identidad jurídica, es físicamente aplastada y triturada para quebrar toda resistencia yoica."
+            },
+            {
+                id: 22,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Junio–Julio 1894",
+                title: "«Desgajamientos de rayos» divinos hostiles: Mutilación de carne y nervios",
+                cardTitle: "«Desgajamiento rayos»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-hipocondria",
+                contrastBadge: "Síntoma Hipocondríaco: Laceración de Nervios",
+                contrastHeadline: "Laceración Somática por 'Desgajamientos de Rayos' (Strahlenabrisse)",
+                contrastExample: "Violentos 'desgajamientos de rayos' (Strahlenabrisse) caen sobre su cuerpo desgarrando fibras nerviosas, calcinando órganos y arrancando trozos de carne con dolor abrasador.",
+                symptomChips: ["«Desgajamientos de rayos» (Strahlenabrisse)", "Desgarro de fibras nerviosas", "Fuego somático lacerante", "Mutilación de carne por milagros"],
+                freudRef: {
+                    page: "AE XII, págs. 21-22, 30",
+                    section: "Sección I y II: El martirio de los milagros divinos",
+                    topic: "Los rayos hostiles como corrientes libidinales punitivas",
+                    quote: "Los milagros que laceran su cuerpo consisten en 'desgajamientos de rayos': proyecciones que perforan sus nervios y despedazan sus órganos. Lo que Schreber llama rayos divinos hostiles son las irradiaciones de la propia libido desbordada que castiga el cuerpo.",
+                    commentary: "En el brote los rayos de Dios no procrean sino que despedazan: son proyectiles de castigo por la moción pasiva repudiada."
+                },
+                metrics: { narc: 96, lib: 15, rep: 96, rest: 15 },
+                modelStatus: "Despedazamiento y Calcinación Somática por Rayos Punitivos",
+                isFlechsig: false,
+                theoryNotes: "Los rayos divinos del brote son corrientes de libido destructiva que laceran el soma: representan la fuerza punitiva que ataca el cuerpo antes de ser domesticada en la teología reconciliada.",
+                emasculationNotes: "🩻 BROTE — HIPOCONDRÍA: Los rayos operan como castración violenta: cercenan las fibras y la carne del varón que se rebela ante la feminización."
+            },
+
+            // --- BLOQUE 3: SÍNTOMAS DE SEPULTAMIENTO DEL MUNDO / RETIRO DE LIBIDO (Catástrofe Cósmica) ---
+            {
+                id: 23,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Otoño 1893 – 1894",
+                title: "Intentos de suicidio y desesperación: Ahogarse en la bañera y arrojarse al vacío",
+                cardTitle: "Intentos de suicidio",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Desesperación",
+                contrastHeadline: "Desesperación Pánica y Tentativas Reiteradas de Auto-Eliminación",
+                contrastExample: "Búsqueda activa y desesperada de la muerte: intentos de ahogarse en la bañera del asilo, solicitar cianuro y arrojarse al vacío para escapar del apocalipsis.",
+                symptomChips: ["Intentos de suicidio reiterados", "Ahogamiento en la bañera", "Petición de veneno cianuro", "Desesperación ante el fin del mundo"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 42-43",
+                    section: "Sección I: Historial clínico",
+                    topic: "La pulsión de muerte ante el colapso del mundo de los objetos",
+                    quote: "La desesperación del enfermo ante el desmoronamiento de su realidad psíquica lo empuja al suicidio: intentó ahogarse en la bañera y pidió veneno reiteradamente. Cuando la libido no encuentra ningún objeto en el mundo, el Yo busca aniquilarse.",
+                    commentary: "Freud explica el suicidio psicótico: al vaciarse el mundo exterior de toda investidura, el Yo no tiene razones para subsistir y busca su propia cancelación."
+                },
+                metrics: { narc: 100, lib: 5, rep: 98, rest: 5 },
+                modelStatus: "Colapso Libidinal Total e Impulso de Auto-Aniquilación",
+                isFlechsig: false,
+                theoryNotes: "Las tentativas suicidas son la respuesta inmediata al colapso del mundo simbólico: antes de que el delirio erija una nueva realidad restitutiva, el sujeto se precipita al vacío.",
+                emasculationNotes: "🌌 BROTE — RETIRO: El juez prefiere la muerte antes que padecer el destino de ultraje y emasculación degradante que se avecina."
+            },
+            {
+                id: 24,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "1894",
+                title: "Aviso de defunción: La alucinación de su propia esquela mortuoria publicada",
+                cardTitle: "Aviso de defunción",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Muerte Civil",
+                contrastHeadline: "Muerte Civil Alucinada: Su Propia Esquela en el Periódico",
+                contrastExample: "Certeza inquebrantable de haber leído su propio aviso de defunción (Todesanzeige) publicado en la prensa; está convencido de haber muerto y existir solo como sombra.",
+                symptomChips: ["Aviso de defunción en el diario", "Muerte civil alucinada", "Certeza de estar ya fallecido", "Anulación del sujeto social"],
+                freudRef: {
+                    page: "AE XII, pág. 21",
+                    section: "Sección I: Historial clínico",
+                    topic: "La certeza de la muerte propia como índice de desinvestidura civil",
+                    quote: "Afirmaba haber leído en el periódico un aviso que anunciaba su propia muerte. Esta muerte civil alucinada testimonia que para Schreber los lazos con la sociedad y los seres queridos ya estaban irrevocablemente rotos.",
+                    commentary: "La esquela mortuoria es la inscripción simbólica de la muerte subjetiva: el hombre civil ha fenecido; solo queda el cuerpo para la catástrofe cósmica."
+                },
+                metrics: { narc: 100, lib: 8, rep: 99, rest: 8 },
+                modelStatus: "Cancelación de la Identidad Civil y Muerte Subjetiva",
+                isFlechsig: false,
+                theoryNotes: "Leer su propia esquela de defunción ratifica la cancelación del lazo social: para el orden civil Schreber ya no existe, preparando la escena para el fin de la humanidad entera.",
+                emasculationNotes: "🌌 BROTE — RETIRO: El Dr. Daniel Paul Schreber, presidente del tribunal, ha muerto oficialmente. El nuevo ser que habrá de nacer no será ya ese varón jurídico."
+            },
+            {
+                id: 25,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera 1894",
+                title: "Sepultamiento del mundo (Weltuntergang): Catástrofe y fin de la humanidad",
+                cardTitle: "Sepultamiento mundo",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Catástrofe Cósmica",
+                contrastHeadline: "Catástrofe Libidinal Cósmica: El Fin del Mundo (Weltuntergang)",
+                contrastExample: "Certeza de que ha ocurrido una catástrofe cósmica que aniquiló a toda la humanidad; el mundo entero ha perecido y él es el único ser humano sobreviviente.",
+                symptomChips: ["Sepultamiento del mundo (Weltuntergang)", "Aniquilación de la humanidad entera", "Páramo cósmico sin vida", "Desasimiento masivo de libido"],
+                freudRef: {
+                    page: "AE XII, págs. 63-65",
+                    section: "Sección III: Sobre el mecanismo de la paranoia",
+                    topic: "El 'fin del mundo' como desasimiento absoluto de la libido objetal",
+                    quote: "El enfermo ha retirado de las personas y del mundo exterior en general toda investidura libidinal. Por eso el mundo se le ha vuelto un páramo sin vida. El fin del mundo no es una fábula arbitraria, sino la transcripción psíquica de la catástrofe interior del Yo.",
+                    commentary: "Tesis cumbre de Freud: el mundo perece para el psicótico porque ha retirado de él toda partícula de amor e interés. La catástrofe cósmica es la proyección del desmoronamiento de su investidura."
+                },
+                metrics: { narc: 100, lib: 10, rep: 100, rest: 10 },
+                modelStatus: "Catástrofe Libidinal Absoluta: Retiro Total de la Investidura Objetal",
+                isFlechsig: false,
+                theoryNotes: "Freud revela el enigma de las fantasías apocalípticas: el fin del mundo proyecta hacia el cosmos el desasimiento masivo de la libido del Yo. Cuando el sujeto desinviste la realidad, el universo colapsa.",
+                emasculationNotes: "🌌 BROTE — RETIRO: En un mundo donde toda la humanidad ha perecido, las leyes humanas y el orden de los géneros caducan. La soledad absoluta es el suelo de donde brotará el milagro redentor."
+            },
+            {
+                id: 26,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Primavera–Verano 1894",
+                title: "«Hombres hechos a la ligera» (flüchtig hingemachte Männer): Simulacros milagrosos",
+                cardTitle: "«Hombres a la ligera»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Simulacros",
+                contrastHeadline: "Simulacros y Marionetas: 'Hombres Hechos a la Ligera'",
+                contrastExample: "Las personas con quienes se cruza en el asilo no son seres humanos reales sino 'hombres hechos a la ligera' por milagro divino: marionetas vacías y efímeras que se disuelven en minutos.",
+                symptomChips: ["«Hombres hechos a la ligera»", "Marionetas y simulacros vacíos", "Humanos efímeros que se disuelven", "Desrealización absoluta del prójimo"],
+                freudRef: {
+                    page: "AE XII, págs. 63-65",
+                    section: "Sección III: Sobre el mecanismo de la paranoia",
+                    topic: "Los semejantes degradados a marionetas milagrosas sin alma",
+                    quote: "Los hombres reales han perecido; quienes se cruzan con él son sólo 'hombres hechos a la ligera por milagro', sombras evanescentes destinadas a disiparse. El mundo exterior desinvestido solo puede producir fantasmas de cartón piedra.",
+                    commentary: "El prójimo pierde toda cualidad afectiva real: los médicos y enfermeros son percibidos como muñecos automáticos sin interioridad."
+                },
+                metrics: { narc: 100, lib: 10, rep: 100, rest: 10 },
+                modelStatus: "Desrealización del Objeto: Semejantes como Simulacros",
+                isFlechsig: false,
+                theoryNotes: "Los 'hombres hechos a la ligera' representan la pérdida de la consistencia imaginaria del semejante: sin libido de objeto, los otros seres humanos quedan vaciados de alma y reducidos a títeres descartables.",
+                emasculationNotes: "🌌 BROTE — RETIRO: Nadie en el asilo es un hombre auténtico. No hay verdaderos semejantes a quienes rendir cuentas ni con quienes identificarse."
+            },
+            {
+                id: 27,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Verano 1894",
+                title: "Visión simultánea de dos soles en el cielo: Desquiciamiento del cosmos",
+                cardTitle: "Dos soles en el cielo",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Desquicio Cósmico",
+                contrastHeadline: "Fenómeno Cósmico Alucinado: Visión de Dos Soles Simultáneos",
+                contrastExample: "Al contemplar el firmamento observa atónito la presencia simultánea de dos soles en el cielo, señal inequívoca de que las leyes astronómicas y el Orden del Mundo se han fracturado.",
+                symptomChips: ["Visión simultánea de dos soles en el cielo", "Fractura de las leyes astronómicas", "Desorden cósmico alucinado", "Desdoblamiento solar divino"],
+                freudRef: {
+                    page: "AE XII, págs. 30, 50-51",
+                    section: "Sección II: Intentos de interpretación",
+                    topic: "El sol como símbolo paterno y el desdoblamiento celeste",
+                    quote: "El sol es un símbolo primordial del padre. Schreber puede mirar al sol directamente sin deslumbrarse, y la visión de dos soles en el cielo traduce la duplicación y escisión de la imago paterna en el delirio (padre y hermano mayor, Dios superior e inferior).",
+                    commentary: "Freud destaca que el sol schreberiano no es el astro físico sino la figura paterna sublimada que lo interpela directamente desde el cosmos."
+                },
+                metrics: { narc: 98, lib: 12, rep: 98, rest: 15 },
+                modelStatus: "Escisión Cósmica de la Imago Paterna en Dos Soles",
+                isFlechsig: false,
+                theoryNotes: "La visión de los dos soles sintetiza la ruptura de la legalidad de la naturaleza: la duplicación solar exterioriza la escisión de las figuras de autoridad protectora en entidades cósmicas desquiciadas.",
+                emasculationNotes: "🌌 BROTE — RETIRO: El cosmos se desarregla; la mirada directa a los soles sin cegarse marca la singularidad absoluta de Schreber como único interlocutor de los astros."
+            },
+            {
+                id: 28,
+                stage: 4,
+                stageName: "Fase de aguda persecución, hipocondría y catástrofe (1893–1894)",
+                yearLabel: "Verano 1894",
+                title: "«Milagro ululatorio»: Aullidos involuntarios y alarma animal del organismo",
+                cardTitle: "«Milagro ululatorio»",
+                clinicalType: "brote",
+                clinicalCategory: "brote-retiro",
+                contrastBadge: "Sepultamiento del Mundo: Desposesión Vocal",
+                contrastHeadline: "Gritos Involuntarios y Aullidos Milagrosos Forzados",
+                contrastExample: "Su aparato fonador es forzado por los milagros a emitir bramidos, aullidos y gritos desgarradores incontrolables ('milagro ululatorio') que retumban en el pabellón como alarma biológica.",
+                symptomChips: ["«Milagro ululatorio» (aullidos forzados)", "Bramidos involuntarios milagrosos", "Pérdida del control de la voz", "Alarma cósmica visceral"],
+                freudRef: {
+                    page: "AE XII, págs. 21, 29",
+                    section: "Sección I: Historial clínico",
+                    topic: "El milagro ululatorio y la desposesión de la voz propia",
+                    quote: "Padeció el martirio del 'milagro ululatorio', que lo forzaba a lanzar aullidos y gritos espantosos sin que su voluntad pudiera impedirlo. La voz humana pierde su articulación significante y retrocede al clamor animal de desamparo.",
+                    commentary: "La pérdida de gobierno sobre el propio órgano vocal muestra el despojo del sujeto del lenguaje: el cuerpo aúlla por milagro ajeno."
+                },
+                metrics: { narc: 96, lib: 15, rep: 97, rest: 18 },
+                modelStatus: "Desposesión de la Voz: Aullido Milagroso de Desamparo",
+                isFlechsig: false,
+                theoryNotes: "El milagro ululatorio es el llanto y alarido del desamparo radical: el lenguaje articulado colapsa en aullido informe forzado por la intrusión de los rayos en la laringe.",
+                emasculationNotes: "🌌 BROTE — RETIRO: El juez pierde la palabra articulada, su herramienta viril de magistrado; su laringe es forzada a gemir y aullar como una fiera torturada en el sanatorio."
+            },
+
+            // ==================== ETAPA 5: NOVIEMBRE 1895 ====================
+            {
+                id: 29,
                 stage: 5,
                 stageName: "El punto de viraje y la aceptación de la feminización (Noviembre 1895)",
                 yearLabel: "Nov 1895",
-                title: "El punto de viraje: «La Mujer de Dios»",
-                cardTitle: "Mujer de Dios (Gran Viraje)",
+                title: "El punto de viraje: Aceptación de la feminización como «Mujer de Dios»",
+                cardTitle: "Mujer de Dios (Viraje)",
                 clinicalType: "restitucion",
+                clinicalCategory: "restitucion",
                 contrastBadge: "Fase de Restitución: El Gran Viraje",
                 contrastHeadline: "Aceptación de la Emasculación y la 'Mujer de Dios'",
-                contrastExample: "Percibe intensos signos de feminización y decide no resistirse más: la emasculación deja de ser humillación para prostituirlo y se convierte en deber religioso sagrado y misión cósmica para ser la consorte fecundada por los rayos divinos (Ormuz y Arimán) y dar a luz a una nueva humanidad.",
+                contrastExample: "Percibe intensos signos de feminización y cesa la resistencia: la emasculación ya no es prostitución criminal sino misión cósmica sagrada para ser la consorte fecundada por los rayos divinos (Ormuz y Arimán) y engendrar una nueva humanidad.",
                 symptomChips: ["Voluptuosidad del alma", "Esposa de Dios", "Fecundación divina", "Cesación del terror"],
                 freudRef: {
                     page: "AE XII, págs. 46-48, 66-68",
                     section: "Sección II y III: Interpretación y Mecanismo",
                     topic: "El delirio como tentativa de curación y restitución cósmica",
                     quote: "El punto culminante: la emasculación deja de ser una humillación criminal y pasa a ser un deber hacia Dios. Aquí formulamos nuestra tesis fundamental: la formación delirante que consideramos el producto patológico es, en verdad, el intento de curación, la reconstrucción del mundo destruido.",
-                    commentary: "Tesis revolucionaria de Freud: el delirio no es la enfermedad, sino el esfuerzo reconstructivo del aparato psíquico por restablecer la ligadura con el mundo y pacificar el conflicto irreconciliable de la emasculación."
+                    commentary: "Tesis fundacional de Freud: el delirio no destruye al sujeto, sino que lo salva del derrumbe. Mediante la megalomanía mística, Schreber reconcilia la moción homosexual pasiva haciéndola agradable al Padre/Dios, restaurando el lazo con la realidad."
                 },
                 metrics: { narc: 85, lib: 60, rep: 45, rest: 85 },
-                modelStatus: "Restitución Mística: Rayos Divinos descendiendo al Yo"
+                modelStatus: "Restitución Mística: Rayos Divinos descendiendo al Yo",
+                isFlechsig: false,
+                theoryNotes: "Tesis fundacional freudiana: el delirio no destruye al sujeto sino que lo salva. El sistema delirante es el 'intento de curación': Schreber logra re-investir el mundo exterior mediante la construcción mística. La libido retorna al objeto, pero ahora mediada por el delirio grandioso.",
+                emasculationNotes: "✨ RESTITUCIÓN — GRAN VIRAJE: La emasculación cambia de signo por completo. Ya no es la AMENAZA de Flechsig de entregarle como prostituta, sino una MISIÓN SAGRADA aceptada con voluptuosidad. Ser 'Mujer de Dios' = consorte fecundada por rayos divinos para engendrar nueva humanidad. El mismo acto (feminización) = CRIMEN en el brote, REDENCIÓN en la restitución. Este es el giro fundamental del caso."
             },
 
-            // ETAPA 6: 1896 - 1903
+            // ==================== ETAPA 6: 1896 - 1903 ====================
             {
-                id: 11,
+                id: 30,
                 stage: 6,
                 stageName: "Estabilización, redacción y proceso de liberación (1896–1903)",
                 yearLabel: "1896–1900",
-                title: "Rutina pacificada y atenuación de síntomas",
+                title: "Rutina pacificada, mitigación de síntomas y piano",
                 cardTitle: "Rutina pacificada y piano",
                 clinicalType: "restitucion",
+                clinicalCategory: "restitucion",
                 contrastBadge: "Fase de Restitución: Pacificación Cotidiana",
                 contrastHeadline: "Voluptuosidad del Alma, Espejo, Piano y Pájaros Parlantes",
-                contrastExample: "Cultiva la feminidad ante el espejo con aderezos en soledad sintiendo la 'voluptuosidad del alma' que pacifica los rayos divinos. Neutraliza el acoso de las voces tocando al piano a Beethoven, jugando al ajedrez, leyendo la prensa y recitando poemas.",
+                contrastExample: "Cultiva la feminidad ante el espejo con aderezos en soledad sintiendo la 'voluptuosidad del alma'. Neutraliza el acoso de las voces tocando al piano a Beethoven, jugando al ajedrez, leyendo la prensa y conversando con lucidez con los médicos.",
                 symptomChips: ["Pájaros parlantes", "Compulsión a pensar (Denkzwang)", "Espejo y adornos", "Conducta lúcida"],
                 freudRef: {
                     page: "AE XII, págs. 25-27, 72-73",
                     section: "Sección I y III: Historial y Mecanismo",
                     topic: "La convivencia pacificada y la escisión adaptativa del Yo",
                     quote: "Schreber come en la mesa de los médicos, juega al ajedrez, lee la prensa y apacigua el murmullo de las voces tocando al piano a Beethoven. En la intimidad cultiva la feminidad ante el espejo con aderezos. El aparato psíquico logra una escisión funcional armónica.",
-                    commentary: "En la parafrenia estabilizada, una porción del Yo razona con plena lucidez civil y modales impecables, mientras otra sostiene el sistema teológico delirante sin angustia ni confusión confabulatoria."
+                    commentary: "En la estabilización paranoica, una porción del Yo razona con intacta agudeza civil y modales impecables, mientras otra parte sostiene la trama delirante sin angustia cataclísmica."
                 },
                 metrics: { narc: 75, lib: 55, rep: 35, rest: 90 },
-                modelStatus: "Escisión Psíquica Pacificada y Equilibrio Delirante"
+                modelStatus: "Escisión Psíquica Pacificada y Equilibrio Delirante",
+                isFlechsig: false,
+                theoryNotes: "La estabilización paranoica muestra una escisión funcional armónica del Yo: una porción razona con agudeza civil impecable (ajedrez, diario, médicos) mientras otra sostiene la trama delirante sin angustia cataclísmica. La coexistencia de ambas zonas define la paranoia estabilizada.",
+                emasculationNotes: "✨ RESTITUCIÓN — FEMINIDAD CULTIVADA: Schreber vive la feminización con 'voluptuosidad del alma', adornándose ante el espejo en soledad. No hay ni rastro del terror de la prostitución del brote. La feminidad es ahora una práctica íntima de goce místico. Flechsig ya no persigue: la libido ha encontrado un nuevo destino en Dios."
             },
             {
-                id: 12,
+                id: 31,
                 stage: 6,
                 stageName: "Estabilización, redacción y proceso de liberación (1896–1903)",
                 yearLabel: "1900",
-                title: "Redacción de Memorias e Incapacitación civil",
+                title: "Redacción de las Memorias e impugnación de la tutela jurídica",
                 cardTitle: "Redacción de Memorias",
                 clinicalType: "restitucion",
+                clinicalCategory: "restitucion",
                 contrastBadge: "Fase de Restitución: Sistematización Escrita",
                 contrastHeadline: "Redacción de las Memorias y Defensa Jurídica de su Razón",
-                contrastExample: "Escribe metódicamente sus 'Memorias de un enfermo de nervios' (feb-sep 1900) para fundamentar su teología y su plena salud mental; impugna la incapacidad civil dictada por el informe del Dr. Weber con alegatos de brillantez jurídica.",
+                contrastExample: "Escribe metódicamente sus 'Memorias de un enfermo de nervios' (feb-sep 1900) para fundamentar su teología y su cordura civil; impugna la incapacidad legal dictada por el Dr. Weber con escritos jurídicos de brillante lógica.",
                 symptomChips: ["Redacción de las Memorias", "Incapacidad legal", "Defensa jurídica", "Estructura teológica fija"],
                 freudRef: {
                     page: "AE XII, págs. 22-24",
                     section: "Sección I: Historial clínico",
                     topic: "La obra escrita como ligadura simbólica de la pulsión",
                     quote: "Escribe sus Memorias con el propósito deliberado de fundamentar su cordura jurídica y legar una doctrina científica a la posteridad. La redacción de la obra escrita opera como un dique ordenador supremo: el texto otorga a la restitución delirante el formato de una verdad transmisible.",
-                    commentary: "El lenguaje escrito opera como ligadura simbólica fundamental: el texto da cohesión definitiva a la energía restitutiva y busca el reconocimiento y convalidación del lazo social."
+                    commentary: "El pasaje a la escritura opera como ligadura simbólica fundamental: el texto escrito formaliza la restitución delirante y convoca el reconocimiento del campo social e intelectual."
                 },
                 metrics: { narc: 70, lib: 65, rep: 30, rest: 95 },
-                modelStatus: "Cristalización Simbólica del Sistema Psicótico"
+                modelStatus: "Cristalización Simbólica del Sistema Psicótico",
+                isFlechsig: false,
+                theoryNotes: "El pasaje a la escritura opera como ligadura simbólica fundamental: el texto formaliza la restitución delirante y convoca el reconocimiento social e intelectual. Schreber convierte su delirio en doctrina transmisible, buscando validación del campo científico para su sistema cosmológico.",
+                emasculationNotes: "✨ RESTITUCIÓN — Las Memorias sistematizan teológicamente la misión de 'Mujer de Dios'. La feminización aparece argumentada con lógica interna impecable: ser mujer fecundada por rayos divinos es la única salida que el Orden del Mundo permite tras la catástrofe. La escritura cristaliza el delirante giro redentor."
             },
             {
-                id: 13,
+                id: 32,
                 stage: 6,
                 stageName: "Estabilización, redacción y proceso de liberación (1896–1903)",
                 yearLabel: "1902–1903",
-                title: "Triunfo judicial, publicación de Memorias y libertad",
-                cardTitle: "Triunfo judicial y Libertad",
+                title: "Revocación de la tutela, publicación del libro y libertad definitiva",
+                cardTitle: "Triunfo y Libertad",
                 clinicalType: "restitucion",
+                clinicalCategory: "restitucion",
                 contrastBadge: "Fase de Restitución: Triunfo y Libertad",
                 contrastHeadline: "Revocación Judicial de la Incapacitación y Alta Definitiva",
-                contrastExample: "El 14 de julio de 1902 el Tribunal Supremo de Dresde revoca la incapacidad al constatar su lucidez de juicio, capacidad jurídica y razonamiento civil; en 1903 publica sus Memorias y obtiene el alta médica definitiva.",
+                contrastExample: "El 14 de julio de 1902 el Tribunal Superior de Dresde revoca la incapacidad civil al constatar su lucidez, capacidad legal y adecuación moral; en 1903 publica sus Memorias y obtiene el alta asilar definitiva.",
                 symptomChips: ["Revocación judicial", "Publicación de Memorias", "Alta médica y libertad"],
                 freudRef: {
                     page: "AE XII, págs. 74-76",
                     section: "Sección III: Conclusiones metapsicológicas",
                     topic: "El triunfo de la restitución en la realidad civil y social",
                     quote: "El 14 de julio de 1902 el tribunal superior declara libre a Schreber al comprobar que sus ideas sobre Dios y la feminización no comprometen en absoluto su capacidad de juicio ni su convivencia social. El delirio restitutivo le permitió reconquistar su dignidad de ciudadano.",
-                    commentary: "Freud concluye que el pacto restitutivo salvó a Schreber del colapso confusional y le permitió volver a habitar el mundo exterior civilizado, convirtiendo su autobiografía en el texto fundante del psicoanálisis de la paranoia."
+                    commentary: "Freud concluye que el pacto restitutivo salvó a Schreber de la demencia terminal y le permitió reconquistar su libertad civil, convirtiendo su testimonio en el texto clásico del psicoanálisis de las psicosis."
                 },
                 metrics: { narc: 60, lib: 75, rep: 20, rest: 100 },
-                modelStatus: "Estabilidad Permanente: El Delirio como Síntesis Cosmológica"
+                modelStatus: "Estabilidad Permanente: El Delirio como Síntesis Cosmológica",
+                isFlechsig: false,
+                theoryNotes: "Freud concluye que el sistema delirante salvó a Schreber de la demencia terminal y le permitió reconquistar su libertad civil. El delirio restitutivo, al re-investir el mundo, cumplió una función adaptativa paradójica: hizo posible la convivencia social y la recuperación de la ciudadanía.",
+                emasculationNotes: "✨ RESTITUCIÓN CONSUMADA — El tribunal reconoce que las ideas de feminización y misión divina no comprometen en absoluto la capacidad de juicio civil de Schreber. La 'Mujer de Dios' ha triunfado sobre el 'complot de prostitución' del brote: la misma emasculación que era crimen se ha convertido en la clave de su libertad."
             }
         ];
 
         // --- GLOBAL APP STATE ---
         let currentSliderVal = 0;
         let selectedEventIndex = 0;
-        let isPlaying = false;
-        let playTimer = null;
         let autoRotate3D = true;
 
         // Three.js variables
@@ -1114,7 +1834,7 @@
             controls.minDistance = 8;
             controls.maxPolarAngle = Math.PI / 2 + 0.1;
 
-            // Lighting: Vibrant and multi-directional to guarantee visibility
+            // Lighting: Multi-directional
             const ambient = new THREE.AmbientLight(0xffffff, 0.85);
             scene.add(ambient);
 
@@ -1141,12 +1861,11 @@
         }
 
         function buildApparatus() {
-            // --- 1. YO / NARCISISMO (Izquierda) ---
+            // 1. YO / NARCISISMO (Izquierda)
             egoGroup = new THREE.Group();
             egoGroup.position.set(-7.5, 0, 0);
             scene.add(egoGroup);
 
-            // Sólido interior
             const egoGeom = new THREE.SphereGeometry(3.0, 32, 32);
             const egoMat = new THREE.MeshStandardMaterial({
                 color: 0x38bdf8,
@@ -1158,7 +1877,6 @@
             egoMesh = new THREE.Mesh(egoGeom, egoMat);
             egoGroup.add(egoMesh);
 
-            // Wireframe exterior
             const egoWireGeom = new THREE.SphereGeometry(3.3, 20, 20);
             const egoWireMat = new THREE.MeshBasicMaterial({
                 color: 0x7dd3fc,
@@ -1169,12 +1887,11 @@
             egoWireframe = new THREE.Mesh(egoWireGeom, egoWireMat);
             egoGroup.add(egoWireframe);
 
-            // --- 2. OBJETO EXTERNO / MUNDO / FLECHSIG (Derecha) ---
+            // 2. OBJETO EXTERNO / MUNDO / FLECHSIG (Derecha)
             objectGroup = new THREE.Group();
             objectGroup.position.set(7.5, 0, 0);
             scene.add(objectGroup);
 
-            // Sólido Objeto
             const objGeom = new THREE.SphereGeometry(2.9, 32, 32);
             const objMat = new THREE.MeshStandardMaterial({
                 color: 0xf59e0b,
@@ -1188,14 +1905,13 @@
             objectMesh = new THREE.Mesh(objGeom, objMat);
             objectGroup.add(objectMesh);
 
-            // Anillo orbital planetario
             const ringGeom = new THREE.TorusGeometry(4.2, 0.08, 16, 64);
             const ringMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.6 });
             objectRing = new THREE.Mesh(ringGeom, ringMat);
             objectRing.rotation.x = Math.PI / 3;
             objectGroup.add(objectRing);
 
-            // --- 3. BARRERA DE LA REPRESIÓN (Centro) ---
+            // 3. BARRERA DE LA REPRESIÓN (Centro)
             const barGeom = new THREE.BoxGeometry(0.5, 9.5, 7.5);
             const barMat = new THREE.MeshStandardMaterial({
                 color: 0xef4444,
@@ -1210,7 +1926,7 @@
             repressionBarrier.position.set(0, 0, 0);
             scene.add(repressionBarrier);
 
-            // --- 4. CORRIENTE DE LIBIDO (Partículas) ---
+            // 4. CORRIENTE DE LIBIDO (Partículas)
             const count = 300;
             const pPositions = new Float32Array(count * 3);
             const pSpeeds = [];
@@ -1241,7 +1957,7 @@
             libidoPoints.userData = { speeds: pSpeeds };
             scene.add(libidoPoints);
 
-            // --- 5. RAYOS DIVINOS (Fase teológica / Mujer de Dios) ---
+            // 5. RAYOS DIVINOS (Fase teológica / Mujer de Dios)
             const rayCount = 180;
             const rayPos = new Float32Array(rayCount * 3);
             for (let i = 0; i < rayCount * 3; i += 3) {
@@ -1262,38 +1978,6 @@
             scene.add(divineRaysPoints);
         }
 
-        // Helper for 3D text billboards
-        function makeLabelSprite(text, color) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 360;
-            canvas.height = 70;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-            if (ctx.roundRect) {
-                ctx.roundRect(8, 8, 344, 54, 10);
-            } else {
-                ctx.rect(8, 8, 344, 54);
-            }
-            ctx.fill();
-
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-
-            ctx.font = 'bold 18px "Segoe UI", system-ui, sans-serif';
-            ctx.fillStyle = color;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(text, 180, 35);
-
-            const texture = new THREE.CanvasTexture(canvas);
-            const mat = new THREE.SpriteMaterial({ map: texture, transparent: true });
-            const sprite = new THREE.Sprite(mat);
-            sprite.scale.set(6.8, 1.4, 1);
-            return sprite;
-        }
-
         function onWindowResize() {
             const container = document.getElementById('canvas-3d-wrapper');
             if (!container) return;
@@ -1310,7 +1994,6 @@
             TWEEN.update();
             controls.update();
 
-            // Rotations
             if (egoWireframe) egoWireframe.rotation.y += 0.007;
             if (objectRing) objectRing.rotation.z += 0.008;
 
@@ -1378,8 +2061,9 @@
                 // Calculate percentage position along horizontal rail (0% to 100%)
                 const pct = (idx / (total - 1)) * 100;
 
-                // Alternate short stem heights so cards stay compact and close to rail
-                const stemHeight = (idx % 2 === 0) ? 14 : 26;
+                // Alternate staggered stem heights for clear hierarchy
+                const stemHeights = [10, 26, 14, 30, 12, 28, 16, 32];
+                const stemHeight = stemHeights[idx % stemHeights.length];
 
                 const anchor = document.createElement('div');
                 anchor.className = 'event-anchor dimmed';
@@ -1387,18 +2071,41 @@
                 anchor.style.left = `${pct}%`;
                 anchor.dataset.index = idx;
 
-                // Card content + connector line + base dot
+                // Category chips & badge styling
+                let catBadgeText = ev.symptomChips[0] || 'Síntoma';
+                let catClass = 'bg-sky-500/20 text-sky-300';
+                let catIcon = '🔹';
+
+                if (ev.clinicalCategory === 'brote-persecucion') {
+                    catClass = 'bg-rose-500/25 text-rose-300 border border-rose-500/40';
+                    catIcon = '🎯';
+                } else if (ev.clinicalCategory === 'brote-hipocondria') {
+                    catClass = 'bg-amber-500/25 text-amber-300 border border-amber-500/40';
+                    catIcon = '🩻';
+                } else if (ev.clinicalCategory === 'brote-retiro') {
+                    catClass = 'bg-cyan-500/25 text-cyan-300 border border-cyan-500/40';
+                    catIcon = '🌌';
+                } else if (ev.clinicalCategory === 'brote-humillacion') {
+                    catClass = 'bg-yellow-500/25 text-yellow-300 border border-yellow-500/40';
+                    catIcon = '⚠️';
+                } else if (ev.clinicalCategory === 'restitucion') {
+                    catClass = 'bg-purple-500/25 text-purple-300 border border-purple-500/40';
+                    catIcon = '✨';
+                }
+
                 anchor.innerHTML = `
                     <div class="event-bubble" title="${ev.title}">
                         <div class="event-bubble-year">${ev.yearLabel}</div>
                         <div class="event-bubble-title">${ev.cardTitle}</div>
-                        <div class="event-bubble-symptom">⚡ ${ev.symptomChips[0] || 'Síntoma'}</div>
+                        <div class="cat-chip ${catClass}">
+                            ${catIcon} ${catBadgeText}
+                        </div>
                     </div>
                     <div class="event-stem-line" style="height: ${stemHeight}px;"></div>
                     <div class="event-stem-dot"></div>
                 `;
 
-                // Clicking directly on an anchor animates the slider button there
+                // Clicking directly on an anchor animates slider
                 anchor.addEventListener('click', () => {
                     animateSliderTo(idx);
                 });
@@ -1408,7 +2115,6 @@
         }
 
         // --- 3. DYNAMIC PROXIMITY & SELECTION LOGIC ---
-        // Conforme el botón se acerca a los acontecimientos, se van revelando e iluminando
         function onSliderMove(val) {
             currentSliderVal = parseFloat(val);
             const total = schreberEvents.length;
@@ -1419,12 +2125,11 @@
             railProgress.style.width = `${pct}%`;
             scrubberBubble.style.left = `${pct}%`;
 
-            // Closest discrete event index
             const closestIdx = Math.round(currentSliderVal);
             scrubberBubble.innerText = `${schreberEvents[closestIdx].yearLabel}`;
 
-            // Reveal cards dynamically based on proximity distance to slider button
-            const proximityThreshold = 1.6; // In index distance units
+            // Proximity threshold for card lighting
+            const proximityThreshold = 1.35;
 
             schreberEvents.forEach((ev, idx) => {
                 const anchor = document.getElementById(`event-anchor-${idx}`);
@@ -1432,15 +2137,15 @@
 
                 const dist = Math.abs(currentSliderVal - idx);
 
-                if (dist < 0.45) {
-                    // ACTIVE EVENT (Directly under the button)
+                if (dist < 0.42) {
                     anchor.className = 'event-anchor active';
+                    anchor.style.zIndex = '40';
                 } else if (dist < proximityThreshold) {
-                    // APPROACHING (Within near proximity: reveals and glows)
                     anchor.className = 'event-anchor approaching';
+                    anchor.style.zIndex = '20';
                 } else {
-                    // DISTANT (Faded out)
                     anchor.className = 'event-anchor dimmed';
+                    anchor.style.zIndex = '5';
                 }
             });
 
@@ -1477,8 +2182,14 @@
             const badgeEl = document.getElementById('contrast-badge');
             if (badgeEl) {
                 badgeEl.innerText = data.contrastBadge;
-                if (data.clinicalType === 'brote') {
-                    badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/50';
+                if (data.clinicalCategory === 'brote-persecucion') {
+                    badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-rose-500/25 text-rose-300 border border-rose-500/50';
+                } else if (data.clinicalCategory === 'brote-hipocondria') {
+                    badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-amber-500/25 text-amber-300 border border-amber-500/50';
+                } else if (data.clinicalCategory === 'brote-retiro') {
+                    badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-cyan-500/25 text-cyan-300 border border-cyan-500/50';
+                } else if (data.clinicalCategory === 'brote-humillacion') {
+                    badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-yellow-500/25 text-yellow-300 border border-yellow-500/50';
                 } else if (data.clinicalType === 'restitucion') {
                     badgeEl.className = 'text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/50';
                 } else {
@@ -1492,7 +2203,80 @@
             const exampleEl = document.getElementById('contrast-example-text');
             if (exampleEl) exampleEl.innerText = data.contrastExample;
 
-            // 3. Libro / Texto de Freud (1911): Referencias y Citas
+            // 3. Panel Pedagógico de Síntomas y Teoría
+            const teachingPanel = document.getElementById('timeline-teaching-panel');
+            if (teachingPanel) {
+                const catMap = {
+                    'previa':             ['badge-cat-previa', '🔹 FASE PREVIA'],
+                    'desencadenamiento':  ['badge-cat-persecucion', '⚡ DESENCADENAMIENTO'],
+                    'brote-persecucion':  ['badge-cat-persecucion', '🎯 PERSECUCIÓN'],
+                    'brote-hipocondria':  ['badge-cat-hipocondria', '🩻 HIPOCONDRÍA'],
+                    'brote-retiro':       ['badge-cat-retiro', '🌌 RETIRO DE LIBIDO'],
+                    'brote-humillacion':  ['badge-cat-humillacion', '⚠️ HUMILLACIÓN'],
+                    'restitucion':        ['badge-cat-restitucion', '✨ RESTITUCIÓN']
+                };
+                const [cls, text] = catMap[data.clinicalCategory] || catMap['previa'];
+
+                const panelBadge = document.getElementById('panel-category-badge');
+                if (panelBadge) {
+                    panelBadge.className = `text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${cls}`;
+                    panelBadge.innerText = text;
+                }
+                const panelTitle = document.getElementById('panel-event-title');
+                if (panelTitle) panelTitle.innerText = data.title;
+                const panelYear = document.getElementById('panel-event-year');
+                if (panelYear) panelYear.innerText = data.yearLabel;
+
+                const flechsigBridge = document.getElementById('panel-flechsig-bridge');
+                if (flechsigBridge) {
+                    if (data.isFlechsig) {
+                        flechsigBridge.classList.remove('hidden');
+                        flechsigBridge.classList.add('flex');
+                    } else {
+                        flechsigBridge.classList.add('hidden');
+                        flechsigBridge.classList.remove('flex');
+                    }
+                }
+
+                const chipColorMap = {
+                    'previa':             'teaching-symptom-chip chip-previa',
+                    'desencadenamiento':  'teaching-symptom-chip chip-persecucion',
+                    'brote-persecucion':  'teaching-symptom-chip chip-persecucion',
+                    'brote-hipocondria':  'teaching-symptom-chip chip-hipocondria',
+                    'brote-retiro':       'teaching-symptom-chip chip-retiro',
+                    'brote-humillacion':  'teaching-symptom-chip chip-humillacion',
+                    'restitucion':        'teaching-symptom-chip chip-restitucion'
+                };
+                const chipClass = chipColorMap[data.clinicalCategory] || 'teaching-symptom-chip chip-previa';
+                const chipsContainer = document.getElementById('panel-symptoms-chips');
+                if (chipsContainer) {
+                    chipsContainer.innerHTML = (data.symptomChips || []).map(chip =>
+                        `<span class="${chipClass}">${chip}</span>`
+                    ).join('');
+                }
+
+                const theoryEl = document.getElementById('panel-theory-text');
+                if (theoryEl && data.theoryNotes) theoryEl.innerText = data.theoryNotes;
+
+                const emasEl = document.getElementById('panel-emasculation-contrast');
+                if (emasEl && data.emasculationNotes) emasEl.innerText = data.emasculationNotes;
+
+                // Panel border glow
+                const glowMap = {
+                    'previa':             'panel-glow-previa',
+                    'desencadenamiento':  'panel-glow-persecucion',
+                    'brote-persecucion':  'panel-glow-persecucion',
+                    'brote-hipocondria':  'panel-glow-hipocondria',
+                    'brote-retiro':       'panel-glow-retiro',
+                    'brote-humillacion':  'panel-glow-humillacion',
+                    'restitucion':        'panel-glow-restitucion'
+                };
+                teachingPanel.className = teachingPanel.className.replace(/panel-glow-\w+/g, '').trim();
+                const glowClass = glowMap[data.clinicalCategory] || 'panel-glow-previa';
+                teachingPanel.classList.add(glowClass);
+            }
+
+            // 4. Libro / Texto de Freud (1911): Referencias y Citas
             const refPageEl = document.getElementById('freud-book-page-ref');
             if (refPageEl) refPageEl.innerText = data.freudRef.page;
 
@@ -1505,7 +2289,6 @@
             const topicEl = document.getElementById('freud-chapter-topic');
             if (topicEl) topicEl.innerText = data.freudRef.topic;
 
-            // Animación suave de transición para la cita textual
             const quoteEl = document.getElementById('freud-quote-body');
             if (quoteEl) {
                 quoteEl.style.opacity = '0';
@@ -1535,11 +2318,11 @@
             document.getElementById('bar-rest').style.width = `${m.rest}%`;
 
             // 5. Transformaciones del Aparato Psíquico 3D
-            updateApparatusTransformations(m);
+            updateApparatusTransformations(m, data.clinicalCategory);
         }
 
         // --- 4. 3D APPARATUS TRANSFORMATIONS WITH TWEEN ---
-        function updateApparatusTransformations(m) {
+        function updateApparatusTransformations(m, category) {
             if (!egoMesh || !objectMesh || !repressionBarrier) return;
 
             // Yo Scale: Grew with Narcissism (0 - 100)
@@ -1549,17 +2332,29 @@
                 .easing(TWEEN.Easing.Cubic.Out)
                 .start();
 
-            // Objeto Scale: Shrinks down to 20% in World Catastrophe (rep >= 70)
-            const objScale = Math.max(0.2, 1.0 - (m.rep / 120));
+            // Objeto Scale: Shrinks down in Catastrophe / Retiro
+            const objScale = Math.max(0.18, 1.0 - (m.rep / 120));
             new TWEEN.Tween(objectGroup.scale)
                 .to({ x: objScale, y: objScale, z: objScale }, 550)
                 .easing(TWEEN.Easing.Cubic.Out)
                 .start();
 
             // Objeto Opacity: Fades almost out when libido is withdrawn
-            const objOpacity = Math.max(0.18, 1.0 - (m.rep / 130));
+            let targetObjOpacity = Math.max(0.18, 1.0 - (m.rep / 130));
+            if (category === 'brote-retiro') {
+                targetObjOpacity = 0.12; // "Hombres hechos a la ligera": casi imperceptible
+            }
             new TWEEN.Tween(objectMesh.material)
-                .to({ opacity: objOpacity }, 500)
+                .to({ opacity: targetObjOpacity }, 500)
+                .start();
+
+            // Object mesh color: Red in Flechsig persecution
+            let objColor = 0xf59e0b;
+            if (category === 'brote-persecucion') {
+                objColor = 0xef4444; // Flechsig como perseguidor activo
+            }
+            new TWEEN.Tween(objectMesh.material.color)
+                .to(new THREE.Color(objColor), 500)
                 .start();
 
             // Repression Barrier thickness and opacity
@@ -1605,12 +2400,15 @@
 
         // --- 5. SETUP CONTROLS AND EVENT LISTENERS ---
         function setupEventListeners() {
-            // Slider Input Event (Mover el botón horizontalmente)
+            // Synchronize Slider Input Bounds
+            sliderInput.max = (schreberEvents.length - 1).toString();
+
+            // Slider Input Event
             sliderInput.addEventListener('input', (e) => {
                 onSliderMove(e.target.value);
             });
 
-            // Divisiones de etapas (clic para mover el botón al inicio de cada etapa)
+            // Stage Pills
             document.querySelectorAll('.stage-pill').forEach(pill => {
                 pill.addEventListener('click', () => {
                     const st = parseInt(pill.dataset.stage);
@@ -1621,7 +2419,7 @@
                 });
             });
 
-            // Navegación complementaria con flechas de teclado (desplaza el botón)
+            // Keyboard navigation
             window.addEventListener('keydown', (e) => {
                 if (e.key === 'ArrowLeft') {
                     let prevIdx = Math.max(0, selectedEventIndex - 1);
