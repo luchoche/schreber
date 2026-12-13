@@ -147,16 +147,17 @@
         /* --- MAPA DE ALEMANIA / ITINERARIO --- */
         #map-section {
             position: absolute;
-            left: 10%; right: 10%;     /* ~20% más chico */
-            top: calc(44% - 4%);       /* detrás de la línea y un poco arriba */
-            bottom: 10%;
-            width: auto;
+            right: 3%;                 /* arriba a la derecha de la línea de tiempo */
+            bottom: 48%;               /* el JS lo ajusta justo sobre el riel */
+            left: auto;
+            top: auto;
+            width: clamp(300px, 34vw, 540px);
+            aspect-ratio: 540 / 300;
             height: auto;
             flex-shrink: 0;
             min-height: 0;
-            overflow: hidden;
-            z-index: 0;
-            background: radial-gradient(ellipse at 50% 58%, #f3fbff 0%, #ffffff 72%);
+            z-index: 3;                /* visible por encima de la escena 3D */
+            pointer-events: none;
         }
 
         #map-head {
@@ -344,6 +345,38 @@
             animation: mapPulse 2.4s ease-out infinite;
         }
 
+        /* Foto histórica que aparece sobre el pin de la ciudad activa */
+        .map-photo {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease;
+        }
+
+        .map-photo.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .map-photo-frame {
+            fill: #ffffff;
+            stroke: #bae6fd;
+            stroke-width: 1.2;
+        }
+
+        .map-photo-caption {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            fill: #0369a1;
+            letter-spacing: 0.2px;
+        }
+
+        .map-photo-stem {
+            stroke: #7dd3fc;
+            stroke-width: 1.4;
+            stroke-dasharray: 2 2;
+        }
+
         @keyframes mapPulse {
             0% { r: 5; opacity: 0.5; }
             70% { r: 16; opacity: 0; }
@@ -387,19 +420,6 @@
             border-radius: 6px;
             width: 0%;
             transition: width 0.05s linear;
-        }
-
-        .event-node {
-            position: absolute;
-            bottom: 16px;
-            width: 20px; height: 20px;
-            background: #fff;
-            border: 3px solid var(--blue);
-            border-radius: 50%;
-            transform: translateX(-50%);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            z-index: 5;
         }
 
         .event-box {
@@ -477,13 +497,6 @@
         .event-box.tipo-restitucion.active .box-sintomas { color: #047857; border-top-color: #a7f3d0; }
 
         /* --- POLOS CLÍNICOS: PERSECUCIÓN --- */
-        .event-node.tipo-persecucion { border-color: #ef4444; }
-        .event-node.tipo-persecucion.approaching { border-color: #b91c1c; }
-        .event-node.tipo-persecucion.active {
-            background: #ef4444;
-            border-color: #b91c1c;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
-        }
         .event-box.tipo-persecucion { border-color: #ef4444; }
         .event-box.tipo-persecucion::after { border-top-color: #ef4444; }
         .event-box.tipo-persecucion .box-year { color: #b91c1c; }
@@ -494,13 +507,6 @@
         .event-box.tipo-persecucion.active::after { border-top-color: #b91c1c; }
 
         /* --- POLOS CLÍNICOS: RESTITUCIÓN --- */
-        .event-node.tipo-restitucion { border-color: #10b981; }
-        .event-node.tipo-restitucion.approaching { border-color: #047857; }
-        .event-node.tipo-restitucion.active {
-            background: #10b981;
-            border-color: #047857;
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
-        }
         .event-box.tipo-restitucion { border-color: #10b981; }
         .event-box.tipo-restitucion::after { border-top-color: #10b981; }
         .event-box.tipo-restitucion .box-year { color: #047857; }
@@ -509,19 +515,6 @@
             box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
         }
         .event-box.tipo-restitucion.active::after { border-top-color: #047857; }
-
-        .event-node.approaching {
-            border-color: var(--blue-dark);
-            transform: translateX(-50%) scale(1.2);
-        }
-        
-        .event-node.active {
-            background: var(--blue);
-            border-color: var(--blue-dark);
-            transform: translateX(-50%) scale(1.4);
-            box-shadow: 0 0 12px rgba(14, 165, 233, 0.4);
-            z-index: 10;
-        }
 
         .event-box.approaching {
             opacity: 0.4;
@@ -781,38 +774,6 @@
         .legenda-gravedad i { color: #64748b; border-top-style: dotted; }
         .sintomas-curva-leyenda b { color: #1e293b; }
 
-        /* --- TIRA DE DENSIDAD: una marca por síntoma, siempre visible --- */
-        #sintomas-densidad {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 14px;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .sintoma-ticks {
-            position: absolute;
-            bottom: 0;
-            transform: translateX(-50%);
-            display: grid;
-            grid-template-columns: repeat(2, 5px);
-            gap: 1px;
-            justify-items: center;
-        }
-
-        .sintoma-tick {
-            width: 5px;
-            height: 2px;
-            border-radius: 1px;
-            background: #cbd5e1;
-        }
-
-        .sintoma-tick.tipo-previa { background: var(--blue); }
-        .sintoma-tick.tipo-persecucion { background: #ef4444; }
-        .sintoma-tick.tipo-restitucion { background: #10b981; }
-
         .slider-wrap {
             position: relative;
             width: 100%;
@@ -855,10 +816,28 @@
             cursor: grab;
         }
 
+        @media (max-width: 1100px) {
+            /* Mapas angostos: el rótulo "Itinerario" chocaría con la foto del pin */
+            #map-kicker { display: none; }
+        }
+
+        @media (min-width: 601px) and (max-width: 780px) {
+            /* En anchos de tableta el mapa mínimo de 300px roza el panel de información */
+            #map-section { width: clamp(230px, 38vw, 300px); }
+            .map-photo-caption { display: none; }
+        }
+
+        /* En pantallas estrechas las etiquetas fijas solo caben como año;
+           el título completo sigue en el panel de información y en aria-label */
+        @media (max-width: 780px) {
+            :root { --hito-half: 36px; }   /* etiquetas solo con año: menos margen de recorte */
+            .hito-fijo .hf-title { display: none; }
+        }
+
         @media (max-width: 600px) {
             :root {
                 --stack-half: 94px;
-                --hito-half: 80px;
+                --hito-half: 36px;
             }
             #info-overlay { max-width: 200px; max-height: 38vh; padding: 9px 10px; top: 8px; left: 8px; }
             #event-title { font-size: 0.88rem; -webkit-line-clamp: 2; }
@@ -875,20 +854,18 @@
             .sc-kicker { font-size: 0.32rem; }
             .sc-symptom { font-size: 0.52rem; }
             .sc-note { font-size: 0.38rem; }
-            .sintoma-ticks { grid-template-columns: repeat(2, 4px); }
-            .sintoma-tick { width: 4px; height: 1.5px; }
-            #sintomas-densidad { height: 11px; }
             .hito-fijo { padding: 1px 5px 2px; gap: 2px; }
             .hf-year { font-size: 0.44rem; }
             .hf-title { font-size: 0.5rem; }
             #map-kicker { display: none; }
             #map-place { font-size: 0.5rem; padding: 2px 7px; }
+            #map-section { width: clamp(190px, 52vw, 260px); right: 2%; }
+            .map-photo-caption { display: none; }
         }
 
         /* Pantallas bajas (landscape de móvil): mantener todo dentro de la vista */
         @media (max-height: 620px) {
             #scene-container { height: 44%; }
-            #map-section { top: calc(44% - 4%); height: auto; }
             #timeline-section { height: 56%; }
             #timeline-track { height: 120px; }
             .slider-wrap { height: 30px; margin-top: 4px; }
@@ -944,6 +921,11 @@
                 <path id="country-shape" d="M237.1,10.8 L240.7,10 L250.8,10.1 L252.7,10.8 L258,11 L259.3,12.3 L261.3,12.2 L263.4,11.3 L263.9,12.6 L265,11.7 L269.9,10.3 L269,10.9 L269.3,11.4 L274.8,12.1 L276.1,13.1 L278.1,12.9 L278.3,12 L279.7,12.4 L281.4,15.1 L280,14.4 L278.5,15.1 L278,16.3 L272.7,17.6 L270.5,19.1 L268,19.3 L267.9,18.9 L265.3,19.5 L266.2,19.7 L265.9,20.4 L266.3,19.7 L267.7,19.4 L270.4,19.9 L270.1,19.3 L271.8,18.4 L278.2,16.4 L278.8,15.1 L281.4,15.1 L280.8,15.4 L281.3,15.4 L280.4,18.2 L278.2,19.4 L274.1,20.4 L274.8,20.9 L283.1,19.8 L285.2,20.5 L284.1,21.1 L284.5,22.2 L283,22.7 L283.1,23.6 L282.1,24.3 L283.9,23.8 L283.9,22.9 L285.8,21.6 L288.8,20.9 L297.3,22.6 L300.1,24.1 L302.8,23.9 L307.6,21.9 L310.6,22.3 L313.9,21.6 L312.1,22.8 L311.6,22.6 L311.9,26.7 L304.4,29.7 L302.1,29.5 L300.3,30.7 L300.9,32.2 L303.7,32.4 L304.1,33.2 L309.1,31.8 L313.6,31.5 L314.6,32.3 L316,32.3 L315.3,33.1 L315.8,33.6 L318.4,32.9 L322,34.4 L323.2,32.6 L321.9,32.8 L322.1,31.8 L321.4,32.8 L320.1,32.7 L320,31.9 L323.8,31.1 L322.7,32.4 L323.4,32.6 L323.6,31.9 L325.1,31.1 L324.7,30.8 L326.4,30.8 L328.4,29.2 L327.7,28.9 L325.2,30.4 L325.1,29.8 L330.5,27.5 L335.9,27.6 L343.6,26.5 L343.7,27.3 L344.7,27.3 L345.4,26.7 L343.9,26.5 L352.2,23.3 L358.6,18.3 L359.4,19 L362.8,19.3 L372.7,19.2 L367.4,20.1 L363.3,19.9 L363.8,19.6 L363,20.2 L364.3,20.1 L363.6,21 L364.6,20.4 L365.1,21.1 L366.9,20.4 L367.5,21.7 L369.8,21.2 L370.5,20.2 L374.5,19.1 L374.6,20.3 L376.7,21 L376.1,21.6 L377.2,22.6 L376.9,23.2 L379.3,23.5 L378.1,24 L379.5,23.6 L380.4,24.2 L382.7,24.4 L384.6,25.8 L383.6,26.4 L386.8,25.9 L385.7,26.8 L386.6,26.4 L388,28.1 L389.5,28.3 L389.1,27.2 L396.8,26 L396,26.4 L399.6,27.6 L398.8,29.1 L397.4,29.6 L402.9,32.5 L399.9,34.1 L403.7,32.8 L402.4,31.3 L402.7,30.6 L404.7,30.6 L404.5,32.1 L405.3,31.3 L407.2,31.8 L407.4,30.3 L406,30 L405.1,28.6 L403,28.6 L403.4,29.4 L401.3,30.4 L401.9,29.3 L401.2,29 L398.2,29.9 L399.8,27.7 L398.4,27.3 L397.8,26.1 L399.6,25.6 L401.7,27.6 L406.4,28.8 L413.2,32.1 L412,32.5 L413,33.9 L407,33.7 L402.3,34.8 L399.2,34.3 L406.9,37 L411.5,37.5 L413.5,36.7 L415.2,37.3 L412.8,38.4 L414.8,38.5 L415.3,40.3 L416.5,40.7 L415.7,42.9 L418.2,45.2 L418.7,48.2 L420.6,50.9 L418.2,52.7 L418.4,54.7 L416.9,57.2 L409.7,60 L410.1,62.5 L408.9,63.7 L416.6,66.1 L421,69.2 L427.2,71.5 L425.8,73 L426.9,74.1 L423.7,76.1 L423.2,77.4 L425.2,80.1 L424.7,80.8 L429.4,82.3 L428.3,86.3 L430.9,87.8 L429.3,89.9 L429.6,92.2 L425.2,96.2 L427.5,97.2 L427.7,99.3 L430.9,101.5 L431.1,103.5 L429.3,105.3 L430.9,106.5 L438.3,107.9 L439.8,109.4 L439.7,112.4 L442,114 L442.5,116.5 L441.2,117.6 L440.4,121.8 L438.4,125.6 L434.2,129.3 L433.6,131.7 L429.9,131.7 L426,130.7 L427.5,127.8 L424,128.1 L425.3,125.7 L421.8,124.7 L421.7,123.4 L421.3,124.5 L419.7,124.2 L417.7,125 L416,124 L414.7,124.3 L413.7,123.3 L411.8,126.3 L417.8,127.4 L416.6,129.4 L412,129.5 L410.3,130.9 L404.3,132.7 L400.2,132.5 L399.9,133.2 L397.9,133.3 L398,134.8 L396.1,135.8 L388.9,135.1 L384.3,135.9 L384.1,137.5 L382.8,138 L383.2,138.8 L380.7,140.3 L377.3,138.5 L377.4,139.2 L375.2,140.1 L375.3,140.9 L372.2,140.5 L369.9,144 L363.6,143.6 L363.2,145.9 L361,147.3 L359.4,147.5 L355.4,145.5 L354.7,146.5 L352.7,146.2 L350.3,147.8 L346.9,147 L343,147.7 L341.8,149.7 L338.3,150.8 L338.3,151.7 L336.4,152.5 L336.2,154.1 L335.1,154 L334.2,155.7 L334.5,156.3 L332.8,156.2 L332.2,155.3 L333.1,154.4 L331.2,153.4 L332.2,153.2 L332.1,152.5 L329.8,152.4 L330,150.6 L327.6,150.8 L327.6,152.2 L325.4,153.3 L329.5,155.6 L329.1,159 L331.4,159.8 L331.1,161 L333.4,161.1 L337.7,163.9 L339.9,164.1 L339.2,166 L342,166.5 L339.7,170.1 L338.5,170.2 L338.3,172.1 L335.3,173.5 L336.7,175.6 L340,176.4 L339.6,178.7 L341.2,179.1 L341.7,182.5 L344,183.1 L343.3,185.2 L344.2,187.3 L348.1,188.8 L348.9,190.9 L355.9,191.1 L359.1,192.9 L359.1,194.7 L361.4,195.8 L362.2,197.9 L364.7,198.9 L364.6,200.3 L367.2,201.7 L369.4,201.4 L373.8,204.6 L374.3,207.8 L373.4,207.7 L377.4,209.8 L378,208.5 L383.2,209.4 L384,211.9 L387.4,212.3 L389.8,215 L390.3,217.3 L391.6,217.7 L389.4,220.2 L390.5,221.1 L390.9,224.1 L390.1,226.5 L387.4,227.8 L386,230 L376.6,225.9 L375.7,227.3 L373.5,227.4 L374.2,229.7 L371.8,236.5 L366,239.9 L357.2,240.9 L351.3,244 L347,244.6 L345.5,246.6 L341.4,248.8 L341.5,250.3 L345.7,253.8 L346.4,256.9 L348.9,257.9 L351.2,262.7 L346.5,269 L352.5,269.7 L355,274.1 L353,275.8 L353.4,276.9 L352.1,277 L352.8,278.1 L351.3,279.6 L351.9,281.9 L349.9,283.4 L340.5,277.9 L339.7,276.8 L342,275 L339.6,273.4 L340.3,271.7 L332.3,271.3 L330.7,273.7 L327.4,273.9 L324.7,270 L316.5,271 L317.4,268.3 L316.7,267.6 L312.8,269.7 L313.7,275 L305.1,273.6 L297.9,274.7 L297.5,275.7 L287.7,274.3 L284.4,278.9 L277.9,278.6 L275.3,280.8 L276.7,282.3 L273,281.8 L270.6,282.9 L269.3,285 L267.1,284.9 L268.5,282.6 L262,284.4 L256,284.3 L254.6,279.8 L251.7,279.7 L252.3,278.4 L254.6,277.8 L253.3,276.5 L248.1,277.6 L241.1,274.3 L238.9,276.2 L234.5,274.7 L235.9,273.3 L233.8,273.4 L234.3,274.9 L232.8,278.1 L234,278.7 L233.7,281.6 L231.9,282.5 L231.3,284.5 L229.3,284.6 L225.4,288.4 L218.1,290 L220.4,287.8 L219.9,286.9 L222.3,283.4 L215.9,285.3 L215.5,282.2 L216.7,281.8 L217.1,279.8 L215.4,278 L213.3,278.1 L212.2,276.1 L213.1,274.7 L210.6,275.6 L209.1,274.6 L208.5,275.6 L206.1,274.4 L206.9,272.4 L205.1,272 L202.6,274.8 L200.6,274.6 L195.5,272.1 L193.9,268.7 L186.3,267.2 L183.5,263.5 L176.9,259.4 L176.2,259.9 L177.5,261.5 L181.3,263.9 L182.1,267.6 L179.4,268.2 L177.7,265.5 L173.5,263.2 L174,264.1 L171.1,263.9 L173.3,265.9 L167.8,267.8 L166.6,266.3 L167.9,265.1 L165.8,264.6 L165.6,263.3 L163.7,264.4 L164.9,265.4 L164.2,266.4 L161.5,265.5 L162.3,264.2 L161.5,263.5 L163,262.6 L162.7,262 L160.9,262.1 L160.2,259.9 L158.4,261.8 L158.6,259.9 L156.6,259.3 L156.5,260.6 L151.8,261.4 L147.4,265.9 L149.7,267.9 L156,266.4 L156.5,267.6 L155,267.9 L154.9,269.4 L153.7,270.3 L151.7,268.2 L148.4,269.8 L149.3,271.1 L144.5,271.5 L137.9,268.4 L131.9,271.6 L125.6,272 L124.3,271.7 L124.1,269.7 L121.2,269.6 L119.4,271.1 L113.7,272.3 L112.6,271 L114.8,270.6 L114.8,269.5 L111.9,270 L110.2,264 L112.4,262.1 L112.6,259.7 L115,256.8 L115.6,254.9 L120,250.4 L118.9,247.3 L120.9,243.2 L126.2,238.5 L128.8,234.7 L131.4,233.4 L132.1,230.2 L134.9,226.2 L136.9,225 L137.9,221.8 L140.2,219.5 L146.6,215.7 L147.5,214.1 L152.9,212.1 L156.5,208 L161.1,204.8 L156,203.9 L151,200.9 L147.9,201.8 L145.8,200.4 L142.8,201.3 L139.2,200.8 L135.9,198.9 L134.9,197.1 L135.5,195.8 L133.4,195.9 L134,195.1 L130.7,195.6 L130.2,196.7 L127,197.9 L121.9,197.6 L120.2,196.2 L117.9,197.9 L118.3,194.7 L114.7,193.2 L111.4,193.5 L111.5,195 L110,196.1 L106.6,195.5 L106.1,194.5 L107,193.2 L105.8,193.3 L105.3,191.6 L106,190.6 L103.3,187.7 L104.9,187 L103.3,185.6 L104.2,184.8 L103.7,184.2 L100.6,182.5 L97.5,182.9 L100.1,179.1 L99.8,178.4 L102.6,176.7 L103.7,174.8 L108.1,172.5 L107.6,172.1 L110,169.2 L105.6,168.7 L104.7,167.3 L102.5,168 L102.9,166.9 L100.7,165.8 L101.1,163.5 L100.4,162.7 L99.1,163.4 L98.6,159.3 L100.4,156.9 L101.8,156.4 L102.3,155 L104.1,154.4 L104.2,152.6 L108.5,151.6 L110.3,149.6 L114.4,149.1 L112.7,147.3 L115,144.9 L114.2,143.1 L110.6,142.8 L109.5,141 L114.3,138.7 L110.7,138.5 L111.3,137.1 L110.2,135.3 L107.4,134.7 L107.6,133 L106.2,132.3 L108.8,131.6 L109,130.5 L110.9,130.4 L112.4,127.8 L110.2,127.4 L110.2,126.5 L111.6,125.7 L107.1,125.8 L107.1,123.6 L109.1,123.1 L110.3,123.9 L112.8,121.8 L119.1,119.8 L118.5,119.1 L120.4,118.5 L116.7,119.1 L117.3,116.7 L124.4,112.6 L126.1,107.9 L123.2,104.7 L124.9,102.9 L122.5,102.4 L123.5,101.1 L121,100.3 L122.7,99.4 L122.2,97.7 L126.2,96.3 L129.3,97 L127.9,95.6 L129.8,95 L131.1,96.2 L133.7,95.9 L134.1,96.7 L137.3,97.5 L137.5,96 L139.8,96.6 L147.7,94.5 L149.1,95.1 L153.2,93 L153.5,92.1 L149.5,90.7 L150.1,89.6 L151.5,89.6 L152.9,88.1 L156.6,87.9 L161.5,84.8 L164.4,84.4 L163.8,82.7 L166.5,80 L165.2,77.4 L162.9,78.4 L157.2,77.6 L155.8,77 L155.8,74.9 L158.6,74.6 L157.5,73.8 L157.9,72.6 L158.9,72.1 L163.5,71.8 L168.7,72.4 L172.6,66.1 L179.7,61.7 L180.7,58.8 L180,58.1 L182.5,56.9 L182,56.6 L182.7,55.9 L182.7,54.9 L180.6,54.8 L183,52.2 L176.1,52.2 L175.5,51.5 L177.7,48.1 L178.8,47.4 L178.6,46.7 L181.7,46.7 L180.8,45.5 L183.5,44.1 L189,42.5 L195.5,42.7 L204.1,41.5 L211.1,41.4 L211.3,43.3 L213.4,43.2 L212.8,43.6 L213.7,43.8 L213.3,44.4 L214.5,45.6 L213.5,46.7 L210.6,47 L210.5,48.1 L215.5,49.9 L218.2,48 L218.7,46.4 L216,46.5 L216.9,44.9 L218.1,44 L220.1,43.8 L221.6,45 L225.4,45.4 L226.4,46.2 L225,46.9 L226.8,46.4 L227.1,45.8 L225.2,42.7 L225.6,41.6 L229.1,37.8 L231.2,36.5 L233.6,36.2 L235.5,37.4 L239.4,37.8 L246.5,36.7 L246.5,36 L245.2,35.8 L242.4,35.9 L239,32.6 L240.3,32 L244.3,31.9 L243.3,29.7 L241.1,29.9 L239.9,28.6 L241.4,26.6 L243.5,26.3 L245.5,24.9 L242.3,26.1 L241.9,25.6 L241.8,26.3 L241.3,25.5 L236.8,26.2 L234,25.4 L235.2,24 L236,24.4 L237.7,23.9 L235.3,23.6 L235.5,23.2 L243.3,22.6 L248.9,20.8 L248.3,19.6 L245.2,21.1 L242.3,21 L242.5,20.3 L244.7,19.4 L245.8,17.8 L243.5,17.7 L244.5,17.3 L244.2,16.5 L240.8,14.5 L241.4,14.2 L241.2,13.5 L239.2,11.8 L239.4,11.1 L237.1,10.8 Z"/>
                 <path id="saxony-shape" d="M361.7,101.6 L361.8,102.2 L362.8,101.9 L362.7,102.5 L364.4,102.8 L365.6,102.4 L365.4,101.9 L366.8,101.8 L367.5,102.8 L368.5,102.4 L369.6,103.8 L371,103.4 L372.2,104.1 L371.8,105.4 L373.4,105.5 L374.1,106.7 L373.8,107.7 L373.1,107.8 L373.6,109.2 L372.6,110 L373.7,109.9 L374,111 L376,111.4 L375.6,110.9 L376.7,110.9 L376.5,110.5 L378.4,109.9 L378,109.5 L380.2,110.1 L381.2,109.1 L383.3,110.4 L385.4,110.8 L386.2,112 L388.1,111.4 L388.4,112 L390.9,111.7 L394.4,112.3 L401.8,110.9 L403.4,111.8 L403.5,110.9 L404.4,110.9 L404,110.6 L405.9,109.2 L404.8,108.1 L407,108.1 L406.4,107.5 L407.6,106.5 L408.9,106.5 L408.8,105.8 L413.8,106.3 L415.9,107.3 L418,106 L422.9,105.6 L424.5,104.8 L425.7,105.1 L426,105.8 L428.1,105.6 L429,103.9 L430,104.5 L429.3,105.3 L430.5,105.5 L430.9,106.5 L437.4,107.5 L439.5,108.9 L439.6,111.5 L440.2,111.9 L439.7,112.4 L442,114 L442.5,116.5 L441.2,117.6 L440.4,121.8 L438.7,123.9 L438.4,125.6 L434.2,129.3 L433.6,131.7 L429.9,131.7 L429.9,131.2 L426,130.7 L427.5,127.8 L424,128.1 L425.3,125.7 L421.8,124.7 L421.7,123.4 L421.3,124.5 L419.7,124.2 L417.7,125 L416,124 L414.7,124.3 L413.7,123.3 L411.8,126.3 L417.8,127.4 L416.6,129.4 L413.6,129.9 L412,129.5 L410.9,129.9 L410.3,130.9 L404.3,132.7 L400.2,132.5 L399.9,133.2 L397.9,133.3 L397.4,134.1 L398,134.8 L396.6,134.9 L396.1,135.8 L389.8,135.8 L388.9,135.1 L387,135.9 L384.3,135.9 L384.1,137.5 L382.8,138 L383.2,138.8 L380.7,140.3 L377.3,138.5 L377.4,139.2 L375.2,140.1 L375.3,140.9 L372.2,140.5 L369.9,144 L363.6,143.6 L363.2,145.9 L361,147.3 L359.4,147.5 L355.4,145.5 L354.7,146.5 L352.7,146.2 L350.3,147.8 L349.3,147.1 L346.9,147 L343,147.7 L341.6,149 L341.8,149.7 L338.3,150.8 L338.3,151.7 L336.4,152.5 L336.2,154.1 L335.1,154 L335.1,155.1 L334.2,155.7 L334.5,156.3 L332.8,156.2 L332.2,155.3 L333.1,154.4 L331.2,153.4 L332.2,153.2 L332.1,152.5 L329.8,152.4 L330,150.6 L327.1,151 L321.7,149.3 L322.3,147.9 L321,147.6 L320.6,146.1 L319.1,145.9 L320.8,145 L321.6,145.4 L321.4,144.4 L322.3,144.2 L321,142.6 L319.4,143 L319.1,142 L321.3,141.5 L321.5,140.3 L325,138.5 L325.3,138.9 L324.6,139.4 L325.8,139.9 L325,140.9 L325.3,141.6 L326.9,141.5 L327.3,140.6 L330.3,140.8 L329.6,140.5 L330.2,138.8 L331.9,139.2 L332.3,138.3 L335,138.5 L334.9,138.1 L336,138 L337.4,136.7 L335.6,136.4 L334.9,135.3 L335.9,134.9 L334.1,134.5 L334.7,133.4 L336.6,133.2 L336.6,132.6 L335.3,132.8 L335.2,131.7 L339.1,131.4 L340.1,130.4 L342.5,130.8 L344.4,129 L350.5,128.7 L351,127.9 L350,127.3 L349.6,125.2 L348.4,125.7 L346.5,125.1 L347.2,124.9 L347.1,124.2 L345.9,124.4 L346,122.8 L344.6,122.8 L344.3,122 L342.4,122.5 L339.9,121.4 L337.8,121.8 L335.5,121.1 L336.3,120.5 L334.8,120.1 L335.4,118.6 L334.1,118.6 L335.4,117.5 L333.8,113.8 L335.4,113.4 L335.8,112.4 L335,111.9 L335.2,110.7 L335.9,110.2 L334.6,109.8 L334.4,108.8 L336.5,108.1 L336.2,106.8 L338.2,105.3 L340.2,105.6 L342.3,104.6 L345.1,104.7 L345.9,103.8 L347.4,104.4 L351.1,103.3 L353,103.5 L355,102 L358.3,102.6 L360.4,101.3 L361.7,101.6 Z"/>
                 <clipPath id="country-clip"><use href="#country-shape"/></clipPath>
+                <clipPath id="photo-clip-leipzig"><rect x="321" y="5" width="162" height="64" rx="3"/></clipPath>
+                <clipPath id="photo-clip-pirna"><rect x="341" y="7" width="156" height="64" rx="3"/></clipPath>
+                <filter id="photo-shadow" x="-40%" y="-35%" width="180%" height="185%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.24"/>
+                </filter>
             </defs>
 
             <ellipse class="map-ground" cx="272" cy="288" rx="196" ry="15"/>
@@ -988,6 +970,30 @@
                 <path class="map-pin" d="M0,0 C-3.4,-6.8 -9.4,-9.8 -9.4,-16.2 A9.4,9.4 0 1 1 9.4,-16.2 C9.4,-9.8 3.4,-6.8 0,0 Z"/>
                 <circle class="map-pin-hole" cx="0" cy="-16.2" r="3.3"/>
             </g>
+
+            <!-- Fotos históricas que aparecen sobre el pin de la ciudad activa.
+                 Fuentes (Wikimedia Commons):
+                 · Irrenklinik der Universität Leipzig (1882), en "Leipzig und seine Bauten" (1892). Dominio público.
+                   https://commons.wikimedia.org/wiki/File:Irrenklinik_der_Universit%C3%A4t_Leipzig_(1882)-_leipzig_und_seine_bauten_(1892),_S._195.jpg
+                 · Schloss Sonnenstein (Pirna), postal de Brück & Sohn, 1906. CC0.
+                   https://commons.wikimedia.org/wiki/File:07879-Pirna-1906-Schlo%C3%9F_Sonnenstein_mit_Kirche-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg
+            -->
+            <g id="map-photo-leipzig" class="map-photo" aria-hidden="true">
+                <g filter="url(#photo-shadow)">
+                    <rect class="map-photo-frame" x="318" y="2" width="168" height="84" rx="6"/>
+                    <image x="321" y="5" width="162" height="64" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-clip-leipzig)" href="img/clinica-leipzig-crop.jpg"/>
+                    <text class="map-photo-caption" x="402" y="80" text-anchor="middle">Clínica de Leipzig · 1882</text>
+                </g>
+            </g>
+
+            <g id="map-photo-pirna" class="map-photo" aria-hidden="true">
+                <line class="map-photo-stem" x1="419" y1="86" x2="399.5" y2="100.4"/>
+                <g filter="url(#photo-shadow)">
+                    <rect class="map-photo-frame" x="338" y="4" width="162" height="82" rx="6"/>
+                    <image x="341" y="7" width="156" height="64" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-clip-pirna)" href="img/sonnenstein-pirna.jpg"/>
+                    <text class="map-photo-caption" x="419" y="81" text-anchor="middle">Sonnenstein · 1906</text>
+                </g>
+            </g>
         </svg>
     </section>
 
@@ -995,7 +1001,6 @@
         <div id="timeline-track">
             <div class="rail"></div>
             <div class="rail-progress" id="rail-progress"></div>
-            <div id="sintomas-densidad"></div>
             <div id="hitos-fijos"></div>
             <div id="sintomas-activos"></div>
         </div>
@@ -1034,11 +1039,19 @@
 
         // Hitos biográficos que quedan siempre visibles sobre la línea de tiempo.
         // idx = hito de la línea; top = carril vertical para evitar superposiciones.
+        // Los carriles 2 / 22 / 42 se alternan para que las etiquetas no se pisen.
+        // El nacimiento (1842) queda como dato anecdótico al inicio, sin forzar la escala.
         const hitosFijos = [
-            { idx: 2,  year: "1884", title: "Nombramiento en el Reichstag", top: 2,  tipo: "previa",      align: "center" },
-            { idx: 2,  year: "1884", title: "Primera enfermedad",           top: 22, tipo: "persecucion", align: "center" },
-            { idx: 3,  year: "1885", title: "Curación 1ª enfermedad",       top: 42, tipo: "restitucion", align: "center" },
-            { idx: 13, year: "1902", title: "Llamado al Supremo Tribunal",  top: 2,  tipo: "restitucion", align: "right"  }
+            { idx: 0,  year: "1842",         title: "Nacimiento",                top: 2,  tipo: "previa", align: "left"   },
+            { idx: 1,  year: "1878",         title: "Matrimonio y tribunal",     top: 22, tipo: "previa", align: "center" },
+            { idx: 2,  year: "1884–85",      title: "Reichstag y 1ª enfermedad", top: 42, tipo: "previa", align: "center" },
+            { idx: 3,  year: "1885",         title: "Curación",                  top: 2,  tipo: "previa", align: "center" },
+            { idx: 5,  year: "Jun 1893",     title: "Nombramiento",              top: 42, tipo: "previa", align: "center" },
+            { idx: 6,  year: "Oct–Nov 1893", title: "Segunda enfermedad",        top: 2,  tipo: "previa", align: "center" },
+            { idx: 9,  year: "Jun 1894",     title: "Sonnenstein",               top: 22, tipo: "previa", align: "center" },
+            { idx: 11, year: "1899",         title: "Pericia de Weber",          top: 2,  tipo: "previa", align: "center" },
+            { idx: 12, year: "1900–02",      title: "Memorias y alta",           top: 22, tipo: "previa", align: "center" },
+            { idx: 13, year: "1903–07",      title: "Publicación y 3ª recaída",  top: 42, tipo: "previa", align: "right"  }
         ];
 
         const total = events.length;
@@ -1067,6 +1080,22 @@
         const mapCityLeaders = document.querySelectorAll('.city-leader');
         const mapCityDots = document.querySelectorAll('.map-city-dot');
         const mapCityHalos = document.querySelectorAll('.map-city-halo');
+        const mapPhotos = {
+            leipzig: document.getElementById('map-photo-leipzig'),
+            pirna: document.getElementById('map-photo-pirna')
+        };
+
+        // El mapa queda como tarjeta arriba a la derecha, justo sobre el riel.
+        function layoutMap() {
+            const map = document.getElementById('map-section');
+            const track = document.getElementById('timeline-track');
+            if (!map || !track) return;
+            const trackTop = track.getBoundingClientRect().top;
+            map.style.bottom = `${Math.max(8, window.innerHeight - trackTop + 10)}px`;
+        }
+        window.addEventListener('resize', layoutMap);
+        window.addEventListener('load', layoutMap);
+        layoutMap();
 
         function updateMapLocation(idx) {
             if (!mapMarker || !mapPlace) return;
@@ -1083,6 +1112,10 @@
             mapPlace.textContent = `${lugar.nombre} · ${ev.year}`;
             mapPlace.classList.remove("tipo-previa", "tipo-persecucion", "tipo-restitucion");
             mapPlace.classList.add(tipo);
+
+            Object.entries(mapPhotos).forEach(([city, el]) => {
+                if (el) el.classList.toggle("visible", city === key);
+            });
 
             mapCityLabels.forEach(label => {
                 label.classList.toggle("active", label.dataset.city === key);
@@ -1282,23 +1315,8 @@
         }
 
         // --- 3. LÍNEA DE TIEMPO ---
-        const track = document.getElementById('timeline-track');
         const slider = document.getElementById('main-slider');
         const progress = document.getElementById('rail-progress');
-
-        // Nodos de los hitos sobre el riel
-        events.forEach((ev, i) => {
-            const pct = (i / (total - 1)) * 100;
-
-            const node = document.createElement('div');
-            node.className = `event-node tipo-${ev.tipo}`;
-            node.style.left = `${pct}%`;
-            node.id = `node-${i}`;
-            node.title = `${ev.year} — ${ev.title}`;
-            node.addEventListener('click', () => animateSliderTo(i));
-
-            track.appendChild(node);
-        });
 
         // Hitos biográficos fijos: etiqueta + línea punteada hasta el riel
         const hitosContainer = document.getElementById('hitos-fijos');
@@ -1315,6 +1333,7 @@
             el.className = `hito-fijo tipo-${h.tipo}`;
             el.style.setProperty('--hf-top', `${h.top}px`);
             el.innerHTML = `<span class="hf-year">${h.year}</span><span class="hf-title">${h.title}</span>`;
+            el.setAttribute('aria-label', `${h.year} — ${h.title}`);
 
             if (align === 'right') {
                 el.style.left = 'auto';
@@ -1333,27 +1352,6 @@
 
             hitosContainer.appendChild(linea);
             hitosContainer.appendChild(el);
-        });
-
-        // Una marca por síntoma bajo el riel: densidad y tono de cada momento
-        const densidadContainer = document.getElementById('sintomas-densidad');
-        events.forEach((ev, i) => {
-            if (!(ev.sintomas || []).length) return;
-
-            const pct = (i / (total - 1)) * 100;
-            const ticks = document.createElement('div');
-            ticks.className = 'sintoma-ticks';
-            ticks.style.left = `clamp(7px, ${pct}%, calc(100% - 7px))`;
-            ticks.title = `${ev.sintomas.length} síntomas — ${ev.title}`;
-
-            ev.sintomas.forEach(s => {
-                const tick = document.createElement('span');
-                tick.className = `sintoma-tick tipo-${ev.tipo}`;
-                tick.title = s;
-                ticks.appendChild(tick);
-            });
-
-            densidadContainer.appendChild(ticks);
         });
 
         // --- CURVAS GRAVITACIONALES + CARTELES DE SÍNTOMAS ---
@@ -1388,14 +1386,27 @@
             },
             {
                 id: 'hipocondria',
-                nombre: 'Hipocondría / destrucción corporal',
-                cartel: 'Hipocondría',
-                detalle: 'Cadáver leproso, máquina de comprimir la cabeza, órganos destruidos.',
+                nombre: 'Hipocondría de la primera enfermedad',
+                cartel: 'Hipocondría · 1ª enfermedad',
+                detalle: 'Insomnio, adelgazamiento y angustia tras la candidatura al Reichstag; cede con la curación de 1885.',
                 inicio: 2,
+                fin: 3,
+                clave: 2.20,
+                color: '#dc2626',
+                tono: 'mortificacion',
+                puntos: [[2,0],[2.04,.18],[2.08,.36],[2.12,.50],[2.16,.59],[2.20,.62],[2.25,.60],[2.30,.55],[2.36,.48],[2.42,.40],[2.50,.31],[2.58,.23],[2.66,.16],[2.74,.10],[2.82,.055],[2.90,.02],[3,0]],
+                atrae: 'Del Reichstag a la curación de 1885'
+            },
+            {
+                id: 'destruccion-corporal',
+                nombre: 'Destrucción corporal / delirio hipocondríaco',
+                cartel: 'Destrucción corporal',
+                detalle: 'Cadáver leproso, máquina de comprimir la cabeza, órganos destruidos.',
+                inicio: 5,
                 clave: 8,
                 color: '#dc2626',
                 tono: 'mortificacion',
-                puntos: [[2,.55],[3,.12],[4,.08],[5,.38],[6,.68],[7,.92],[8,1],[9,.78],[10,.28],[11,.22],[12,.16],[13,.10]],
+                puntos: [[5,.38],[6,.68],[7,.92],[8,1],[9,.78],[10,.28],[11,.22],[12,.16],[13,.10]],
                 atrae: 'Sepultamiento → restitución'
             },
             {
@@ -1464,12 +1475,12 @@
             1: [
                 ['mocion-homosexual','almicidio-flechsig'],   // Moción + Flechsig/Almicidio: núcleo persecutorio
                 ['almicidio-flechsig','mocion-homosexual'],
-                ['weltuntergang','hipocondria']                // catástrofe exterior ↔ anatomía destruida
+                ['weltuntergang','destruccion-corporal']      // catástrofe exterior ↔ anatomía destruida
             ],
             2: [
                 ['mocion-homosexual','mujer-de-dios'],        // emasculación transmutada en deber
                 ['almicidio-flechsig','mujer-de-dios'],       // Flechsig + Almicidio pierden fuerza; colapsan
-                ['hipocondria','voluptuosidad'],              // hipocondría atraída/transmutada
+                ['destruccion-corporal','voluptuosidad'],     // destrucción corporal atraída/transmutada
                 ['mujer-de-dios','voluptuosidad']             // nuevo centro + bienestar armonizado
             ],
             3: [
@@ -1526,7 +1537,8 @@
 
         function sampleCurve(s, val, W, H) {
             const g = curveGeometry(W, H);
-            const end = clamp(val, s.inicio, total - 1);
+            const fin = s.fin ?? (total - 1);
+            const end = clamp(val, s.inicio, fin);
             const startPoint = [g.xForEvent(s.inicio), g.yForIntensity(intensityAt(s, s.inicio))];
             if (val < s.inicio) return { start: startPoint, d: '', current: null, points: [] };
 
@@ -1535,6 +1547,10 @@
             for (let k = 1; k <= steps; k++) {
                 samples.push(s.inicio + ((end - s.inicio) * k / steps));
             }
+            // Respetar cada punto de control para no redondear el perfil (p. ej. el pico de la hipocondría)
+            (s.puntos || []).forEach(([px]) => {
+                if (px >= s.inicio && px <= end) samples.push(px);
+            });
             if (s.clave >= s.inicio && s.clave <= end) samples.push(s.clave);
             samples.sort((a,b) => a-b);
 
@@ -1545,7 +1561,7 @@
 
             const pts = uniq.map(x => [g.xForEvent(x), g.yForIntensity(intensityAt(s, x))]);
             const d = pts.map((pt, i) => `${i ? 'L' : 'M'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
-            const currentX = clamp(val, s.inicio, total - 1);
+            const currentX = clamp(val, s.inicio, fin);
             const current = [g.xForEvent(currentX), g.yForIntensity(intensityAt(s, currentX))];
             return { start: startPoint, d, current, points: pts };
         }
@@ -1631,7 +1647,7 @@
             // Carteles informativos: en vez de slots fijos, persiguen la punta que se va dibujando.
             const rendered = SINTOMAS_CURVA.map((s, i) => {
                 const sampled = sampleCurve(s, val, W, H);
-                const active = val >= s.inicio;
+                const active = val >= s.inicio && val < (s.fin ?? Infinity);
                 const tip = sampled.current || sampled.start;
                 return {
                     s,
@@ -1646,9 +1662,15 @@
 
             const activeRendered = rendered.filter(r => r.active);
             const curvePoints = rendered.flatMap(r => r.sampled.points || []);
-            const cardW = clamp(W * 0.12, 96, 144);
+            // El ancho real del cartel cambia por CSS en pantallas estrechas (150px)
+            const cardW = window.matchMedia('(max-width: 600px)').matches ? 150 : clamp(W * 0.12, 96, 144);
             const cardH = 42;
-            const occupiedRects = [];
+            // Los carteles no deben tapar las etiquetas biográficas fijas del riel
+            const deckRect = decksContainer.getBoundingClientRect();
+            const occupiedRects = [...document.querySelectorAll('#hitos-fijos .hito-fijo')].map(el => {
+                const r = el.getBoundingClientRect();
+                return { x: r.left - deckRect.left, y: r.top - deckRect.top, w: r.width, h: r.height };
+            });
             const placements = activeRendered.map((r, i) => {
                 const placement = chooseCardPlacement(r.tip, occupiedRects, curvePoints, W, H, cardW, cardH, i);
                 occupiedRects.push(placement.rect);
@@ -1684,7 +1706,7 @@
             });
 
             // Curvas dibujadas progresivamente hasta el botón; al retroceder, se acortan/reversan.
-            rendered.forEach(({s, sampled}) => {
+            rendered.forEach(({s, sampled, active}) => {
                 if (sampled.d) {
                     svgParts.push(`<path class="sintoma-curva-glow" d="${sampled.d}" stroke="${s.color}"/>`);
                     svgParts.push(`<path class="sintoma-curva tono-${s.tono}" d="${sampled.d}" stroke="${s.color}"/>`);
@@ -1693,7 +1715,7 @@
                 if (val >= s.inicio) {
                     svgParts.push(`<circle class="sintoma-curva-inicio" cx="${sampled.start[0].toFixed(1)}" cy="${sampled.start[1].toFixed(1)}" r="4" fill="${s.color}"/>`);
                 }
-                if (sampled.current) {
+                if (sampled.current && active) {
                     svgParts.push(`<circle class="sintoma-curva-cursor" cx="${sampled.current[0].toFixed(1)}" cy="${sampled.current[1].toFixed(1)}" r="4.4" fill="${s.color}"/>`);
                 }
                 // Vértice clave informativo
@@ -1733,21 +1755,6 @@
             progress.style.width = `${pct}%`;
 
             const closest = Math.round(val);
-
-            events.forEach((ev, i) => {
-                const node = document.getElementById(`node-${i}`);
-                if (!node) return;
-                const dist = Math.abs(val - i);
-                const baseNode = `event-node tipo-${ev.tipo}`;
-
-                if (dist < 0.5) {
-                    node.className = `${baseNode} active`;
-                } else if (dist < 1.5) {
-                    node.className = `${baseNode} approaching`;
-                } else {
-                    node.className = baseNode;
-                }
-            });
 
             if (closest !== selectedIndex) {
                 selectedIndex = closest;
